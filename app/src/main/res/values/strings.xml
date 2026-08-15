@@ -39,6 +39,7 @@
     <string name="price_class_medium">PRECIO MEDIO</string>
     <string name="price_class_expensive">PRECIO ELEVADO</string>
 
+    <string name="splash_emoji">⛽</string>
     <string name="splash_percentage">0%</string>
     <string name="splash_initializing">Inicializando…</string>
     <string name="splash_version">v1.0.2</string>

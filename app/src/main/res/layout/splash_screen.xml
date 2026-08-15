@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/splashContainer"
     android:layout_width="match_parent"
@@ -9,17 +8,16 @@
     android:visibility="visible"
     tools:ignore="Overdraw">
 
-    <!-- Icono de la app (vector, sin emoji) -->
-    <ImageView
+    <!-- Logo/Icono de la app -->
+    <TextView
         android:id="@+id/splashLogo"
-        android:layout_width="96dp"
-        android:layout_height="64dp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
         android:layout_centerInParent="true"
-        android:src="@drawable/ic_gas_station"
-        app:tint="@color/white"
-        android:importantForAccessibility="no"
-        android:contentDescription="@null"
-        android:scaleType="centerInside" />
+        android:text="@string/splash_emoji"
+        android:textColor="@color/colorAccent"
+        android:textSize="80sp"
+        android:textStyle="bold" />
 
     <!-- Nombre de la app -->
     <TextView
@@ -29,7 +27,7 @@
         android:layout_height="wrap_content"
         android:layout_below="@+id/splashLogo"
         android:layout_centerHorizontal="true"
-        android:layout_marginTop="16dp"
+        android:layout_marginTop="8dp"
         android:text="@string/app_name"
         android:textColor="@color/white" />
 

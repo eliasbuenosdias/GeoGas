@@ -40,6 +40,7 @@
     <string name="price_class_medium">AVERAGE</string>
     <string name="price_class_expensive">HIGH</string>
 
+    <string name="splash_emoji">⛽</string>
     <string name="splash_percentage">0%</string>
     <string name="splash_initializing">Initializing…</string>
     <string name="splash_version">v1.0.2</string>
