@@ -96,7 +96,7 @@ public class FiltersFragment extends Fragment {
         if (getContext() == null || data == null)
             return;
         ArrayAdapter<String> adapter = new ArrayAdapter<>(getContext(), R.layout.dropdown_item,
-                data);
+                android.R.id.text1, data);
         view.setAdapter(adapter);
     }
 
