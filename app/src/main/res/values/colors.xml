@@ -1,17 +1,34 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Brand Primary (Azul Gasolineras) -->
+    <!-- ========== BRAND (ch05, HSL hue 217) ==========
+         Escala de 9 tonos. Ligeros→rotan hacia amarillo (hue+) y
+         oscuros→rotan hacia azul (hue-), para no apagar la saturación.
+         50/100 tintes; 200/300 bordes suaves; 500/600 acción; 700/800 texto; 900 fondo oscuro. -->
+    <color name="brand_50">#EFF6FF</color>
+    <color name="brand_100">#DBEAFE</color>
+    <color name="brand_200">#BFDBFE</color>
+    <color name="brand_300">#93C5FD</color>
+    <color name="brand_400">#60A5FA</color>
     <color name="brand_500">#3B82F6</color>
     <color name="brand_600">#2563EB</color>
     <color name="brand_700">#1D4ED8</color>
+    <color name="brand_800">#1E40AF</color>
+    <color name="brand_900">#1E3A8A</color>
 
-    <!-- Neutros Tintados (Slate) -->
+    <!-- ========== NEUTROS TINTADOS (Slate, hue 215) ==========
+         Grises teñidos con el hue del brand para aspecto premium (ch05 §5). -->
     <color name="neutral_50">#F8FAFC</color>
+    <color name="neutral_100">#F1F5F9</color>
     <color name="neutral_200">#E2E8F0</color>
+    <color name="neutral_300">#CBD5E1</color>
+    <color name="neutral_400">#94A3B8</color>
     <color name="neutral_500">#64748B</color>
+    <color name="neutral_600">#475569</color>
+    <color name="neutral_700">#334155</color>
+    <color name="neutral_800">#1E293B</color>
     <color name="neutral_900">#0F172A</color>
 
-    <!-- Estados Semánticos de Precio -->
+    <!-- ========== ESTADOS SEMÁNTICOS DE PRECIO ========== -->
     <color name="price_cheap">#10B981</color>
     <color name="price_cheap_bg">#D1FAE5</color>
     <color name="price_medium">#F59E0B</color>
@@ -19,21 +36,24 @@
     <color name="price_expensive">#EF4444</color>
     <color name="price_expensive_bg">#FEE2E2</color>
 
-    <!-- Asignaciones Semánticas -->
+    <!-- ========== ASIGNACIONES SEMÁNTICAS ========== -->
     <color name="colorPrimary">@color/brand_600</color>
     <color name="colorPrimaryDark">@color/brand_700</color>
     <color name="colorAccent">@color/price_medium</color>
 
-    <!-- Backgrounds & Surfaces -->
+    <!-- ========== BACKGROUNDS & SURFACES ========== -->
     <color name="backgroundColor">@color/neutral_50</color>
     <color name="surfaceColor">@color/white</color>
     <color name="surfaceColorGlass">#E6F8FAFC</color> <!-- 90% neutral_50 -->
     <color name="fieldBackgroundColor">#122563EB</color> <!-- 7% brand_600 -->
+    <color name="fieldBackgroundColorFocused">#1F2563EB</color> <!-- 12% brand_600, foco suave -->
 
-    <!-- Text Colors -->
+    <!-- ========== TEXT COLORS ========== -->
     <color name="textColorPrimary">@color/neutral_900</color>
     <color name="textColorSecondary">@color/neutral_500</color>
     <color name="textColorAccent">@color/brand_500</color>
+    <color name="textOnDark">@color/neutral_100</color> <!-- texto sobre fondos brand oscuros -->
+    <color name="textOnDarkMuted">#44FFFFFF</color> <!-- 27% blanco, secundario sobre oscuro -->
 
     <color name="white">#FFFFFF</color>
 </resources>

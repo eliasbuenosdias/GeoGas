@@ -11,7 +11,7 @@ Basado en los principios de Robert C. Martin tras revisar los archivos reales de
 | # | Problema | Estado | Implementado en |
 |---|----------|--------|-----------------|
 | 1 | Comentarios que mienten (pesos 20/40/40) | ✅ | `PuntuadorGasolineras.java` (comentarios corregidos a 20/40/40) |
-| 2 | Comentario de instrucción en L1 | ✅ | `FiltrosManager.java` (eliminado) |
+| 2 | Comentario de instrucción en L1 | ✅ | `Filtros.java` (eliminado) |
 | 3 | Comentario inline en getters (L212) | ✅ | `PuntuadorGasolineras.java` (reubicado sobre el bloque de getters) |
 | 4 | Magic `200` | ✅ | `GasStationViewModel.MAX_VISIBLE_MARKERS` |
 | 5 | Magic `15.0` / Madrid | ✅ | `MapHelper.DEFAULT_ZOOM`, `MADRID_LAT`, `MADRID_LON` |
@@ -22,7 +22,7 @@ Basado en los principios de Robert C. Martin tras revisar los archivos reales de
 | 10 | `setLoading()`/`setProgress()` públicos | ✅ | Eliminados; sustituidos por el objeto inmutable `LoadState` (patrón State) |
 | 11 | Imports inline en ViewModel | ✅ | `GasStationViewModel.java` (bloque de imports limpio) |
 
-Además se eliminaron los residuos `// Cambiado` / `// Actualizado` (`FiltrosManager`) y se limpiaron los imports de `GasStationViewModel` y `FiltersFragment` (Fase 1.3).
+Además se eliminaron los residuos `// Cambiado` / `// Actualizado` (`Filtros`) y se limpiaron los imports de `GasStationViewModel` y `FiltersFragment` (Fase 1.3).
 
 ---
 
@@ -30,7 +30,7 @@ Además se eliminaron los residuos `// Cambiado` / `// Actualizado` (`FiltrosMan
 
 El proyecto tiene una buena base. Antes de los problemas, hay que reconocer lo que funciona:
 
-- **Separación de responsabilidades**: `MainActivity` delega en `MapHelper`, `SplashHelper`, `FiltrosManager`, etc. Excelente.
+- **Separación de responsabilidades**: `MainActivity` delega en `MapHelper`, `SplashHelper`, `Filtros`, etc. Excelente.
 - **ViewModel bien usado**: `GasStationViewModel` separa la lógica de negocio de la UI.
 - **Nombres descriptivos en español**: `calcularPuntuacionPrecios`, `cumpleFiltroUbicacion` son claros y revelan la intención.
 - **Funciones pequeñas**: La mayoría de los métodos son cortos y hacen una sola cosa.
@@ -60,11 +60,11 @@ private double pesoFavoritos = 0.4; // 40% para favoritos
 
 ---
 
-### 2. Comentario de código en producción (`FiltrosManager.java`, línea 1)
+### 2. Comentario de código en producción (`Filtros.java`, línea 1)
 
 ```java
 // ❌ Primera línea del archivo
-// En FiltrosManager.java - REEMPLAZA completamente la clase:
+// En Filtros.java - REEMPLAZA completamente la clase:
 ```
 
 Este es un comentario de instrucción de refactorización que se quedó en el archivo. Debe eliminarse.
@@ -219,7 +219,7 @@ Lo mismo aplica a `org.osmdroid.util.BoundingBox` en la línea 31 y los usos inl
 | # | Archivo | Acción | Impacto |
 |---|---------|--------|---------|
 | 1 | `PuntuadorGasolineras.java:26-28` | Corregir comentarios que mienten en los pesos | 🔴 Alto |
-| 2 | `FiltrosManager.java:1` | Eliminar comentario de instrucción de refactorización | 🟡 Medio |
+| 2 | `Filtros.java:1` | Eliminar comentario de instrucción de refactorización | 🟡 Medio |
 | 3 | `GasStationViewModel.java:159` | Extraer `200` → `MAX_VISIBLE_MARKERS` | 🟡 Medio |
 | 4 | `MapHelper.java:50-51` | Extraer zoom y coordenadas a constantes nombradas | 🟡 Medio |
 | 5 | `MainActivity.java:267,277,192` | Extraer `300` → `PANEL_ANIMATION_DURATION_MS` y `VIEWPORT_DEBOUNCE_DELAY_MS` | 🟡 Medio |
@@ -236,6 +236,6 @@ Lo mismo aplica a `org.osmdroid.util.BoundingBox` en la línea 31 y los usos inl
 El código está **bastante bien estructurado** para ser una app Android personal. La refactorización ya fue hecha con buena intención. Los problemas restantes son principalmente:
 - **Comentarios desactualizados o incorrectos** (el peor anti-patrón de Clean Code)
 - **Magic numbers** que se pueden nombrar con constantes
-- **Residuos de refactorización** (el comentario de instrucción en FiltrosManager)
+- **Residuos de refactorización** (el comentario de instrucción en Filtros)
 
 El mayor win inmediato: **corregir los comentarios que mienten** en `PuntuadorGasolineras.java`.

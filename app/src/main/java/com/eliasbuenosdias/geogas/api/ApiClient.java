@@ -1,4 +1,3 @@
-
 package com.eliasbuenosdias.geogas.api;
 
 import retrofit2.Retrofit;

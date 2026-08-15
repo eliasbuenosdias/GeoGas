@@ -6,7 +6,6 @@
     <string name="filters_province">Province</string>
     <string name="filters_municipality">Municipality</string>
     <string name="filters_gas_station">Gas Station</string>
-    <string name="filters_gas_station_name">Gas Station Name</string>
     <string name="filters_fuels">Fuels</string>
     <string name="filters_gasoline_95">Gasoline 95</string>
     <string name="filters_gasoline_98">Gasoline 98</string>
@@ -17,13 +16,15 @@
     <string name="filters_24_hours_only">24 hours only</string>
     <string name="filters_favorites_only">Favorites only</string>
     <string name="filters_max_prices">Max Prices</string>
-    <string name="filters_max_price_gasoline_95">Max Price Gasoline 95</string>
-    <string name="filters_max_price_diesel">Max Price Diesel</string>
+    <string name="hint_max_95">Max Gasoline 95</string>
+    <string name="hint_max_diesel">Max Diesel</string>
     <string name="filters_apply">Apply</string>
     <string name="filters_clear">Clear</string>
     <string name="filters_undo">Undo last change</string>
     <string name="filters_nothing_to_undo">Nothing to undo</string>
     <string name="filters_0_gas_stations_found">0 gas stations found</string>
+    <string name="filters_empty_title">No results</string>
+    <string name="filters_empty_subtitle">No gas station matches the selected filters.</string>
 
     <string name="details_gas_station_name">Gas Station Name</string>
     <string name="details_gas_station_address">Gas Station Address</string>
@@ -39,7 +40,6 @@
     <string name="price_class_medium">AVERAGE</string>
     <string name="price_class_expensive">HIGH</string>
 
-    <string name="splash_emoji">⛽</string>
     <string name="splash_percentage">0%</string>
     <string name="splash_initializing">Initializing…</string>
     <string name="splash_version">v1.0.2</string>
@@ -90,8 +90,5 @@
     <string name="language_en">English</string>
 
     <!-- Hints -->
-    <string name="hint_select">Type or select…</string>
     <string name="hint_search_brand">Search by brand…</string>
-    <string name="hint_example_95">E.g.: 1.65</string>
-    <string name="hint_example_diesel">E.g.: 1.50</string>
 </resources>

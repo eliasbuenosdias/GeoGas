@@ -20,7 +20,7 @@
             android:id="@+id/header"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:minHeight="60dp"
+            android:minHeight="56dp"
             android:layout_alignParentTop="true"
             android:background="@drawable/header_gradient"
             android:orientation="horizontal"
@@ -34,8 +34,8 @@
                 android:layout_width="48dp"
                 android:layout_height="48dp"
                 android:background="?selectableItemBackgroundBorderless"
-                android:padding="8dp"
-                android:src="@android:drawable/ic_menu_close_clear_cancel"
+                android:padding="12dp"
+                android:src="@drawable/ic_close"
                 app:tint="@android:color/white"
                 android:contentDescription="@string/content_desc_close"
                 android:scaleType="centerInside" />
@@ -51,7 +51,7 @@
                 android:layout_width="48dp"
                 android:layout_height="48dp"
                 android:background="?selectableItemBackgroundBorderless"
-                android:padding="8dp"
+                android:padding="12dp"
                 android:src="@drawable/ic_star_outline"
                 android:contentDescription="@string/content_desc_favorite"
                 app:tint="@android:color/white"
@@ -172,6 +172,14 @@
                             android:textColor="@color/textColorSecondary" />
 
                         <TextView
+                            android:id="@+id/tv_featured_price_fuel"
+                            style="@style/TextAppearance.GeoGas.Caption"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:text="@string/fuel_gasoline_95_e5" />
+
+                        <TextView
                             android:id="@+id/tv_main_price"
                             style="@style/TextAppearance.GeoGas.Price"
                             android:layout_width="wrap_content"
@@ -182,13 +190,13 @@
 
                     <TextView
                         android:id="@+id/tv_price_badge"
+                        style="@style/TextAppearance.GeoGas.CaptionSmall"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:background="@drawable/bg_badge"
                         android:paddingHorizontal="12dp"
                         android:paddingVertical="6dp"
                         android:text="@string/price_class_medium"
-                        android:textSize="11sp"
                         android:textStyle="bold" />
 
                 </LinearLayout>
@@ -201,13 +209,12 @@
                     android:background="@color/neutral_200" />
 
                 <TextView
-                    style="@style/TextAppearance.GeoGas.Section"
+                    style="@style/TextAppearance.GeoGas.SectionHeader"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
                     android:layout_marginBottom="8dp"
-                    android:text="@string/details_gasoline_prices"
-                    android:textColor="@color/textColorAccent" />
+                    android:text="@string/details_gasoline_prices" />
 
                 <TableLayout
                     android:id="@+id/table_gasolina"
@@ -224,13 +231,12 @@
                     android:background="@color/neutral_200" />
 
                 <TextView
-                    style="@style/TextAppearance.GeoGas.Section"
+                    style="@style/TextAppearance.GeoGas.SectionHeader"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
                     android:layout_marginBottom="8dp"
-                    android:text="@string/details_diesel_prices"
-                    android:textColor="@color/textColorAccent" />
+                    android:text="@string/details_diesel_prices" />
 
                 <TableLayout
                     android:id="@+id/table_diesel"
@@ -247,13 +253,12 @@
                     android:background="@color/neutral_200" />
 
                 <TextView
-                    style="@style/TextAppearance.GeoGas.Section"
+                    style="@style/TextAppearance.GeoGas.SectionHeader"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
                     android:layout_marginBottom="8dp"
-                    android:text="@string/details_alternative_fuels"
-                    android:textColor="@color/textColorAccent" />
+                    android:text="@string/details_alternative_fuels" />
 
                 <TableLayout
                     android:id="@+id/table_alternativos"
@@ -270,13 +275,12 @@
                     android:background="@color/neutral_200" />
 
                 <TextView
-                    style="@style/TextAppearance.GeoGas.Section"
+                    style="@style/TextAppearance.GeoGas.SectionHeader"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
                     android:layout_marginBottom="8dp"
-                    android:text="@string/details_additional_info"
-                    android:textColor="@color/textColorAccent" />
+                    android:text="@string/details_additional_info" />
 
                 <TableLayout
                     android:id="@+id/table_adicional"

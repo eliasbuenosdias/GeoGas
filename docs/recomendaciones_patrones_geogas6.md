@@ -15,23 +15,23 @@
 
 ## ⭐ Alta Prioridad
 
-### 1. Builder — Construcción de `FiltrosManager` ✅ *Implementado*
+### 1. Builder — Construcción de `Filtros` ✅ *Implementado*
 **Problema en el código actual**: [`FiltersFragment.java:161-191`](file:///Users/elias/Documents/GeoGas%206/app/src/main/java/com/eliasbuenosdias/geogas/ui/fragments/FiltersFragment.java#L161-L191)
 
 ```java
 // ❌ Actualmente: 12 setters consecutivos sin garantía de consistencia
-filtrosManager.setProvincia("Madrid");
-filtrosManager.setMunicipio("Alcorcón");
-filtrosManager.setSoloGasolina95(true);
-filtrosManager.setSoloDiesel(false);
-filtrosManager.setPrecioMaxGasolina95(1.75);
+filtros.setProvincia("Madrid");
+filtros.setMunicipio("Alcorcón");
+filtros.setSoloGasolina95(true);
+filtros.setSoloDiesel(false);
+filtros.setPrecioMaxGasolina95(1.75);
 // ... 7 setters más
 ```
 
-**Con Builder**:
+**Con Builder** (implementado vía `FiltrosEstado.Builder`, ver nota abajo):
 ```java
 // ✅ Con Builder: fluido, legible y sin estado inconsistente intermedio
-FiltrosManager filtros = new FiltrosManager.Builder()
+FiltrosEstado estado = new FiltrosEstado.Builder()
     .provincia("Madrid")
     .municipio("Alcorcón")
     .soloGasolina95(true)
@@ -40,13 +40,13 @@ FiltrosManager filtros = new FiltrosManager.Builder()
 ```
 
 **Por qué usarlo aquí**:
-- `FiltrosManager` tiene **12 campos opcionales** → exactamente el caso descrito por Shvets ("constructores gigantes")
+- `Filtros` tiene **12 campos opcionales** → exactamente el caso descrito por Shvets ("constructores gigantes")
 - Permite añadir validaciones en `build()` (e.g., precio negativo = error)
-- El código de `updateFiltrosFromUI()` se vuelve una sola expresión encadenada
+- El código de `buildEstadoDesdeUI()` se vuelve una sola expresión encadenada
 
-**Esfuerzo**: Bajo. Solo refactorizar `FiltrosManager`, sin cambiar la lógica de filtrado.
+**Esfuerzo**: Bajo. Solo refactorizar `Filtros`, sin cambiar la lógica de filtrado.
 
-> **Nota de implementación**: La clase interna `FiltrosManager.Builder` aplica los criterios de forma encadenada sobre una instancia y valida en `build()`. Además se creó el DTO inmutable `FiltrosEstado` (con su propio `Builder`) para transportar el estado entre UI y ViewModel.
+> **Nota de implementación**: El Builder activo es `FiltrosEstado.Builder`, que `FiltersFragment.buildEstadoDesdeUI()` usa para construir el snapshot inmutable que viaja a la UI. `Filtros` (antes `FiltrosManager`) llegó a tener una clase interna `Filtros.Builder`, pero se eliminó en la pasada de Código Limpio al ser código muerto: nadie la instanciaba, ya que el estado fluye siempre a través de `FiltrosEstado`.
 
 ---
 
@@ -58,7 +58,7 @@ FiltrosManager filtros = new FiltrosManager.Builder()
 filtersFragment.setFiltersListener(new FiltersFragment.FiltersListener() {
     @Override
     public void onFiltersApplied() {
-        viewModel.applyFilters(filtrosManager, favoritosManager);
+        viewModel.applyFilters(filtros, favoritos);
         // No hay forma de volver al estado anterior
     }
 });
@@ -68,10 +68,10 @@ filtersFragment.setFiltersListener(new FiltersFragment.FiltersListener() {
 ```java
 // Cada aplicación de filtro es un Command encapsulado
 public class AplicarFiltroCommand implements FilterCommand {
-    private final FiltrosManager snapshot; // Copia del estado anterior
+    private final Filtros snapshot; // Copia del estado anterior
     
-    @Override public void execute() { viewModel.applyFilters(filtrosManager, favoritosManager); }
-    @Override public void undo()    { viewModel.applyFilters(snapshot, favoritosManager); }
+    @Override public void execute() { viewModel.applyFilters(filtros, favoritos); }
+    @Override public void undo()    { viewModel.applyFilters(snapshot, favoritos); }
 }
 
 // Un botón "deshacer último filtro" se vuelve trivial
@@ -137,7 +137,7 @@ class ErrorState implements AppState { ... }
 ```java
 // ❌ Actualmente: cada marcador carga su Drawable individualmente
 private void updateMarker(Marker m, GasolineraAPI g, int density, double zoom) {
-    boolean fav = favoritosManager.esFavorita(g.getId());
+    boolean fav = favoritos.esFavorita(g.getId());
     int icon = iconosManager.obtenerIconoGasolinera(fav, density, zoom);
     m.setIcon(ContextCompat.getDrawable(context, icon)); // Nuevo Drawable por marcador
 }
@@ -186,7 +186,7 @@ m.setIcon(IconFlyweightFactory.get(context, icon)); // Reutiliza el mismo objeto
 
 ```
 Semana 1 — Flyweight (30 min, impacto inmediato en RAM)
-Semana 2 — Builder para FiltrosManager (2h, mejora legibilidad)  
+Semana 2 — Builder para Filtros (2h, mejora legibilidad)  
 Semana 3 — Command para historial de filtros (4h, nueva feature de UX)
 Semana 4 — State para el ciclo de vida de carga (4h, arquitectura más sólida)
 ```

@@ -60,15 +60,48 @@
     <style name="Theme.GeoGas" parent="Base.Theme.GeoGas" />
 
     <!-- Estilos de texto estándar -->
-    <style name="TextAppearance.GeoGas.Title" parent="TextAppearance.MaterialComponents.Headline6">
-        <item name="android:textColor">@color/textColorPrimary</item>
-        <item name="android:textSize">18sp</item>
+    <!-- ========== ESCALA TIPOGRÁFICA (ch04) ==========
+         Escala basada en potencias de 2 (12/14/16/20/24/32).
+         Usar SIEMPRE estos tokens en lugar de textSize/textStyle inline. -->
+    <style name="TextAppearance.GeoGas.Display" parent="TextAppearance.MaterialComponents.Headline1">
+        <item name="android:textSize">32sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.05</item>
+    </style>
+
+    <style name="TextAppearance.GeoGas.Headline" parent="TextAppearance.MaterialComponents.Headline4">
+        <item name="android:textSize">24sp</item>
         <item name="android:textStyle">bold</item>
     </style>
 
-    <style name="TextAppearance.GeoGas.Subtitle" parent="TextAppearance.MaterialComponents.Caption">
+    <style name="TextAppearance.GeoGas.Title" parent="TextAppearance.MaterialComponents.Headline6">
+        <item name="android:textColor">@color/textColorPrimary</item>
+        <item name="android:textSize">20sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:lineSpacingMultiplier">1.1</item>
+    </style>
+
+    <style name="TextAppearance.GeoGas.Subtitle" parent="TextAppearance.MaterialComponents.Subtitle1">
         <item name="android:textColor">@color/textColorSecondary</item>
-        <item name="android:textSize">13sp</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:lineSpacingMultiplier">1.3</item>
+    </style>
+
+    <style name="TextAppearance.GeoGas.Body" parent="TextAppearance.MaterialComponents.Body1">
+        <item name="android:textColor">@color/textColorPrimary</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:lineSpacingMultiplier">1.3</item>
+    </style>
+
+    <style name="TextAppearance.GeoGas.Caption" parent="TextAppearance.MaterialComponents.Caption">
+        <item name="android:textColor">@color/textColorSecondary</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:lineSpacingMultiplier">1.2</item>
+    </style>
+
+    <style name="TextAppearance.GeoGas.CaptionSmall" parent="TextAppearance.MaterialComponents.Caption">
+        <item name="android:textColor">@color/textColorSecondary</item>
+        <item name="android:textSize">11sp</item>
     </style>
 
     <style name="TextAppearance.GeoGas.Section" parent="TextAppearance.MaterialComponents.Overline">
@@ -76,6 +109,12 @@
         <item name="android:textSize">12sp</item>
         <item name="android:textStyle">bold</item>
         <item name="android:letterSpacing">0.08</item>
+    </style>
+
+    <style name="TextAppearance.GeoGas.SectionHeader" parent="TextAppearance.MaterialComponents.Subtitle1">
+        <item name="android:textColor">@color/textColorAccent</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
     </style>
 
     <style name="TextAppearance.GeoGas.Price" parent="TextAppearance.MaterialComponents.Headline4">

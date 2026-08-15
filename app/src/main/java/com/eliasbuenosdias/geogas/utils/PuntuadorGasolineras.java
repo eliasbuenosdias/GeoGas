@@ -1,4 +1,3 @@
-
 package com.eliasbuenosdias.geogas.utils;
 
 import com.eliasbuenosdias.geogas.models.GasolineraAPI;
@@ -20,7 +19,7 @@ import java.util.List;
  */
 public class PuntuadorGasolineras {
 
-    private FavoritosManager favoritosManager;
+    private Favoritos favoritos;
 
     // Pesos configurables para los criterios
     private double pesoPrecios = 0.2;      // 20% para precios
@@ -30,10 +29,10 @@ public class PuntuadorGasolineras {
     /**
      * Construye un nuevo puntuador de gasolineras.
      *
-     * @param favoritosManager el gestor de favoritos para considerar preferencias del usuario
+     * @param favoritos el gestor de favoritos para considerar preferencias del usuario
      */
-    public PuntuadorGasolineras(FavoritosManager favoritosManager) {
-        this.favoritosManager = favoritosManager;
+    public PuntuadorGasolineras(Favoritos favoritos) {
+        this.favoritos = favoritos;
     }
 
     /**
@@ -43,14 +42,8 @@ public class PuntuadorGasolineras {
      * </p>
      */
     public static class GasolineraPuntuada {
-        /**
-         * The Gasolinera.
-         */
-        public GasolineraAPI gasolinera;
-        /**
-         * The Puntuacion.
-         */
-        public double puntuacion;
+        private final GasolineraAPI gasolinera;
+        private final double puntuacion;
 
         /**
          * Construye una gasolinera puntuada.
@@ -61,6 +54,24 @@ public class PuntuadorGasolineras {
         public GasolineraPuntuada(GasolineraAPI gasolinera, double puntuacion) {
             this.gasolinera = gasolinera;
             this.puntuacion = puntuacion;
+        }
+
+        /**
+         * Obtiene la gasolinera puntuada.
+         *
+         * @return la gasolinera
+         */
+        public GasolineraAPI getGasolinera() {
+            return gasolinera;
+        }
+
+        /**
+         * Obtiene la puntuación calculada.
+         *
+         * @return la puntuación
+         */
+        public double getPuntuacion() {
+            return puntuacion;
         }
     }
 
@@ -90,6 +101,7 @@ public class PuntuadorGasolineras {
 
         return puntuacion;
     }
+
     /**
      * Calcula la puntuación basada en precios de combustibles.
      * <p>
@@ -113,24 +125,24 @@ public class PuntuadorGasolineras {
 
         try {
             // Gasolina 95 - Normalizado entre 0-1 (precios típicos 1.0-2.0)
-            if (gasolinera.getPrecioGasolina95() != null && !gasolinera.getPrecioGasolina95().isEmpty()) {
-                double precio = Double.parseDouble(gasolinera.getPrecioGasolina95().replace(",", "."));
+            if (StringUtil.tieneContenido(gasolinera.getPrecioGasolina95())) {
+                double precio = NumericoUtil.parsear(gasolinera.getPrecioGasolina95());
                 double puntuacion95 = Math.max(0, 2.0 - precio) / 2.0;
                 puntuacionPrecios += puntuacion95;
                 combustiblesValidos++;
             }
 
             // Diésel
-            if (gasolinera.getPrecioGasoleoA() != null && !gasolinera.getPrecioGasoleoA().isEmpty()) {
-                double precio = Double.parseDouble(gasolinera.getPrecioGasoleoA().replace(",", "."));
+            if (StringUtil.tieneContenido(gasolinera.getPrecioGasoleoA())) {
+                double precio = NumericoUtil.parsear(gasolinera.getPrecioGasoleoA());
                 double puntuacionDiesel = Math.max(0, 2.0 - precio) / 2.0;
                 puntuacionPrecios += puntuacionDiesel;
                 combustiblesValidos++;
             }
 
             // GLP (suele ser más barato)
-            if (gasolinera.getPrecioGLP() != null && !gasolinera.getPrecioGLP().isEmpty()) {
-                double precio = Double.parseDouble(gasolinera.getPrecioGLP().replace(",", "."));
+            if (StringUtil.tieneContenido(gasolinera.getPrecioGLP())) {
+                double precio = NumericoUtil.parsear(gasolinera.getPrecioGLP());
                 double puntuacionGLP = Math.max(0, 1.5 - precio) / 1.5;
                 puntuacionPrecios += puntuacionGLP;
                 combustiblesValidos++;
@@ -157,14 +169,15 @@ public class PuntuadorGasolineras {
     private double calcularPuntuacionVariedad(GasolineraAPI gasolinera) {
         int tiposCombustible = 0;
 
-        if (gasolinera.getPrecioGasolina95() != null && !gasolinera.getPrecioGasolina95().isEmpty()) tiposCombustible++;
-        if (gasolinera.getPrecioGasoleoA() != null && !gasolinera.getPrecioGasoleoA().isEmpty()) tiposCombustible++;
-        if (gasolinera.getPrecioGLP() != null && !gasolinera.getPrecioGLP().isEmpty()) tiposCombustible++;
-        if (gasolinera.getPrecioGasolina98() != null && !gasolinera.getPrecioGasolina98().isEmpty()) tiposCombustible++;
+        if (StringUtil.tieneContenido(gasolinera.getPrecioGasolina95())) tiposCombustible++;
+        if (StringUtil.tieneContenido(gasolinera.getPrecioGasoleoA())) tiposCombustible++;
+        if (StringUtil.tieneContenido(gasolinera.getPrecioGLP())) tiposCombustible++;
+        if (StringUtil.tieneContenido(gasolinera.getPrecioGasolina98())) tiposCombustible++;
 
         // Normalizado: 0-1 donde 3+ combustibles = máxima puntuación
         return Math.min(1.0, tiposCombustible / 3.0);
     }
+
     /**
      * Calcula la puntuación por estado de favorita.
      * <p>
@@ -176,7 +189,7 @@ public class PuntuadorGasolineras {
      * @return 1.0 si es favorita, 0.0 en caso contrario
      */
     private double calcularPuntuacionFavoritos(GasolineraAPI gasolinera) {
-        return (gasolinera.getId() != null && favoritosManager.esFavorita(gasolinera.getId())) ? 1.0 : 0.0;
+        return (gasolinera.getId() != null && favoritos.esFavorita(gasolinera.getId())) ? 1.0 : 0.0;
     }
 
     /**
@@ -199,7 +212,7 @@ public class PuntuadorGasolineras {
         }
 
         // Ordenar de mayor a menor puntuación
-        gasolinerasPuntuadas.sort((gp1, gp2) -> Double.compare(gp2.puntuacion, gp1.puntuacion));
+        gasolinerasPuntuadas.sort((gp1, gp2) -> Double.compare(gp2.getPuntuacion(), gp1.getPuntuacion()));
 
         return gasolinerasPuntuadas;
     }

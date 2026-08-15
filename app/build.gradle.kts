@@ -40,6 +40,13 @@ android {
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
+
+    testOptions {
+        unitTests {
+            // Los Log.* de Android devuelven valores por defecto en tests JVM
+            isReturnDefaultValues = true
+        }
+    }
     
     dependenciesInfo {
         includeInApk = false

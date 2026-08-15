@@ -1,7 +1,7 @@
 package com.eliasbuenosdias.geogas.utils;
 
 /**
- * Estado inmutable de los filtros de {@link FiltrosManager}.
+ * Estado inmutable de los filtros de {@link Filtros}.
  * <p>
  * Sirve como snapshot para el patrón Command (undo de filtros) y como DTO
  * para transportar el estado de los filtros entre la UI y el ViewModel.
@@ -40,7 +40,7 @@ public final class FiltrosEstado {
         this.precioMaxDiesel = precioMaxDiesel;
     }
 
-    public static FiltrosEstado from(FiltrosManager filtros) {
+    public static FiltrosEstado from(Filtros filtros) {
         return new FiltrosEstado(filtros.getProvincia(), filtros.getMunicipio(),
                 filtros.getGasolinera(), filtros.isSoloGasolina95(), filtros.isSoloGasolina98(),
                 filtros.isSoloDiesel(), filtros.isSoloDieselPremium(), filtros.isSoloGLP(),
@@ -52,7 +52,7 @@ public final class FiltrosEstado {
         return new Builder().build();
     }
 
-    public void aplicarA(FiltrosManager filtros) {
+    public void aplicarA(Filtros filtros) {
         filtros.setProvincia(provincia);
         filtros.setMunicipio(municipio);
         filtros.setGasolinera(gasolinera);
@@ -221,7 +221,19 @@ public final class FiltrosEstado {
             return this;
         }
 
+        /**
+         * Valida y construye el estado final.
+         *
+         * @return el {@link FiltrosEstado} configurado
+         * @throws IllegalArgumentException si algún precio máximo es negativo
+         */
         public FiltrosEstado build() {
+            if (precioMaxGasolina95 != null && precioMaxGasolina95 < 0) {
+                throw new IllegalArgumentException("precioMaxGasolina95 no puede ser negativo");
+            }
+            if (precioMaxDiesel != null && precioMaxDiesel < 0) {
+                throw new IllegalArgumentException("precioMaxDiesel no puede ser negativo");
+            }
             return new FiltrosEstado(provincia, municipio, gasolinera, soloGasolina95,
                     soloGasolina98, soloDiesel, soloDieselPremium, soloGLP, solo24Horas,
                     soloFavoritas, precioMaxGasolina95, precioMaxDiesel);

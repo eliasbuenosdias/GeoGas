@@ -1,38 +1,37 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/splashContainer"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/colorPrimaryDark"
+    android:background="@drawable/splash_background"
     android:visibility="visible"
     tools:ignore="Overdraw">
 
-    <!-- Logo/Icono de la app -->
-    <TextView
+    <!-- Icono de la app (vector, sin emoji) -->
+    <ImageView
         android:id="@+id/splashLogo"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        android:layout_width="96dp"
+        android:layout_height="64dp"
         android:layout_centerInParent="true"
-        android:text="@string/splash_emoji"
-        android:textColor="@color/colorAccent"
-        android:textSize="80sp"
-        android:textStyle="bold" />
+        android:src="@drawable/ic_gas_station"
+        app:tint="@color/white"
+        android:importantForAccessibility="no"
+        android:contentDescription="@null"
+        android:scaleType="centerInside" />
 
     <!-- Nombre de la app -->
     <TextView
         android:id="@+id/splashAppName"
+        style="@style/TextAppearance.GeoGas.Display"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_below="@+id/splashLogo"
         android:layout_centerHorizontal="true"
-        android:layout_marginTop="8dp"
+        android:layout_marginTop="16dp"
         android:text="@string/app_name"
-        android:textColor="@color/white"
-        android:textSize="32sp"
-        android:textStyle="bold"
-        android:fontFamily="sans-serif-medium"
-        android:letterSpacing="0.05" />
+        android:textColor="@color/white" />
 
     <!-- Contenedor VERTICAL: spinner ARRIBA, barra ABAJO -->
     <LinearLayout
@@ -61,7 +60,7 @@
             android:layout_width="match_parent"
             android:layout_height="4dp"
             android:progressTint="@color/colorAccent"
-            android:progressBackgroundTint="@color/textColorSecondary"
+            android:progressBackgroundTint="@color/textOnDarkMuted"
             android:max="100"
             android:progress="0" />
 
@@ -70,39 +69,38 @@
     <!-- Texto del porcentaje -->
     <TextView
         android:id="@+id/splashProgressText"
+        style="@style/TextAppearance.GeoGas.Body"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_above="@+id/splashLoadingText"
         android:layout_centerHorizontal="true"
         android:layout_marginBottom="8dp"
         android:text="@string/splash_percentage"
-        android:textColor="@color/textColorSecondary"
-        android:textSize="14sp"
+        android:textColor="@color/textOnDark"
         android:textStyle="bold" />
 
     <!-- Texto de carga dinámico -->
     <TextView
         android:id="@+id/splashLoadingText"
+        style="@style/TextAppearance.GeoGas.Body"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_alignParentBottom="true"
         android:layout_centerHorizontal="true"
         android:layout_marginBottom="80dp"
         android:text="@string/splash_initializing"
-        android:textColor="@color/textColorSecondary"
-        android:textSize="13sp"
-        android:textStyle="normal" />
+        android:textColor="@color/textOnDark" />
 
     <!-- Versión de la app -->
     <TextView
         android:id="@+id/splashVersion"
+        style="@style/TextAppearance.GeoGas.CaptionSmall"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_alignParentBottom="true"
         android:layout_centerHorizontal="true"
         android:layout_marginBottom="30dp"
         android:text="@string/splash_version"
-        android:textColor="#44FFFFFF"
-        android:textSize="11sp" />
+        android:textColor="@color/textOnDarkMuted" />
 
 </RelativeLayout>

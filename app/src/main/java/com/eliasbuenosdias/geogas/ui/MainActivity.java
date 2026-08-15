@@ -26,15 +26,18 @@ import com.eliasbuenosdias.geogas.api.MitecoApiService;
 import com.eliasbuenosdias.geogas.models.GasolineraAPI;
 import com.eliasbuenosdias.geogas.ui.fragments.DetailsPanelFragment;
 import com.eliasbuenosdias.geogas.ui.fragments.FiltersFragment;
+import com.eliasbuenosdias.geogas.ui.helpers.InsetsHelper;
 import com.eliasbuenosdias.geogas.ui.helpers.MapHelper;
+import com.eliasbuenosdias.geogas.ui.helpers.PanelAnimator;
 import com.eliasbuenosdias.geogas.ui.helpers.PermissionHelper;
 import com.eliasbuenosdias.geogas.ui.helpers.SplashHelper;
-import com.eliasbuenosdias.geogas.utils.FavoritosManager;
+import com.eliasbuenosdias.geogas.utils.Favoritos;
 import com.eliasbuenosdias.geogas.utils.FiltrosEstado;
-import com.eliasbuenosdias.geogas.utils.FiltrosManager;
+import com.eliasbuenosdias.geogas.utils.Filtros;
 import com.eliasbuenosdias.geogas.utils.IconosManager;
 import com.eliasbuenosdias.geogas.utils.LocaleManager;
 import com.eliasbuenosdias.geogas.utils.PuntuadorGasolineras;
+import com.eliasbuenosdias.geogas.utils.SelectorGasolineras;
 import com.eliasbuenosdias.geogas.viewmodels.GasStationViewModel;
 
 import org.osmdroid.config.Configuration;
@@ -57,15 +60,14 @@ public class MainActivity extends AppCompatActivity {
     private ImageButton toolbarFiltersButton;
     private LinearLayout btnLocationContainer;
 
-    private FavoritosManager favoritosManager;
-    private FiltrosManager filtrosManager;
+    private Favoritos favoritos;
+    private Filtros filtros;
     private final Handler handler = new Handler();
     private static final String KEY_LOCALE_CHANGE = "locale_change_pending";
-    private static final int PANEL_ANIMATION_DURATION_MS = 300;
     private static final int VIEWPORT_DEBOUNCE_DELAY_MS = 300;
-    private static final int FALLBACK_PANEL_WIDTH_DP = 360;
     private static final int MAX_PANEL_WIDTH_DP = 400;
     private static final float PANEL_WIDTH_SCREEN_FACTOR = 0.9f;
+    private static final int LOCATION_BUTTON_SPACING_DP = 24;
 
     private final Runnable viewportChangeRunnable = () -> {
         if (viewModel != null && mapHelper != null) {
@@ -112,13 +114,14 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void initializeManagers() {
-        favoritosManager = new FavoritosManager(this);
-        filtrosManager = new FiltrosManager();
+        favoritos = new Favoritos(this);
+        filtros = new Filtros();
     }
 
     private void initializeViewModel() {
         viewModel = new ViewModelProvider(this).get(GasStationViewModel.class);
-        viewModel.setPuntuador(new PuntuadorGasolineras(favoritosManager));
+        viewModel.setFiltros(filtros);
+        viewModel.setSelector(new SelectorGasolineras(new PuntuadorGasolineras(favoritos)));
 
         viewModel.getGasolinerasVisibles().observe(this, list -> mapHelper.updateMarkers(list));
         viewModel.getLoadState().observe(this, state -> {
@@ -154,7 +157,7 @@ public class MainActivity extends AppCompatActivity {
         applySystemBarInsets();
 
         MapView mapView = findViewById(R.id.map);
-        mapHelper = new MapHelper(mapView, new IconosManager(this, favoritosManager), favoritosManager);
+        mapHelper = new MapHelper(mapView, new IconosManager(this, favoritos), favoritos);
         mapHelper.setOnMarkerClickListener(g -> {
             if (detailsFragment != null)
                 detailsFragment.setGasolinera(g);
@@ -196,20 +199,13 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void applySystemBarInsets() {
-        View toolbar = findViewById(R.id.custom_toolbar);
-        if (toolbar != null) {
-            ViewCompat.setOnApplyWindowInsetsListener(toolbar, (v, insets) -> {
-                int top = insets.getInsets(WindowInsetsCompat.Type.systemBars()).top;
-                v.setPadding(v.getPaddingLeft(), top, v.getPaddingRight(), v.getPaddingBottom());
-                return insets;
-            });
-        }
+        InsetsHelper.applyTopSystemBarPadding(findViewById(R.id.custom_toolbar));
 
         if (btnLocationContainer != null) {
             ViewCompat.setOnApplyWindowInsetsListener(btnLocationContainer, (v, insets) -> {
                 int bottom = insets.getInsets(WindowInsetsCompat.Type.systemBars()).bottom;
                 int spacingDp = Math.round(TypedValue.applyDimension(
-                        TypedValue.COMPLEX_UNIT_DIP, 24, getResources().getDisplayMetrics()));
+                        TypedValue.COMPLEX_UNIT_DIP, LOCATION_BUTTON_SPACING_DP, getResources().getDisplayMetrics()));
                 ViewGroup.MarginLayoutParams lp = (ViewGroup.MarginLayoutParams) v.getLayoutParams();
                 lp.bottomMargin = bottom + spacingDp;
                 v.setLayoutParams(lp);
@@ -255,25 +251,23 @@ public class MainActivity extends AppCompatActivity {
     private void setupFiltersListener() {
         if (filtersFragment == null)
             return;
-        viewModel.setFiltrosManager(filtrosManager);
-        filtersFragment.setFiltrosManager(filtrosManager);
         filtersFragment.setFiltersListener(new FiltersFragment.FiltersListener() {
             @Override
             public void onFiltersApplied(FiltrosEstado estado) {
-                viewModel.aplicarFiltros(estado, favoritosManager);
+                viewModel.aplicarFiltros(estado, favoritos);
                 hideFiltersPanel();
                 updateFilterButtonIcon();
             }
 
             @Override
             public void onFiltersCleared() {
-                viewModel.aplicarFiltros(FiltrosEstado.sinFiltros(), favoritosManager);
+                viewModel.aplicarFiltros(FiltrosEstado.sinFiltros(), favoritos);
                 updateFilterButtonIcon();
             }
 
             @Override
             public void onUndoFilters() {
-                if (viewModel.deshacerUltimoFiltro(favoritosManager)) {
+                if (viewModel.deshacerUltimoFiltro(favoritos)) {
                     filtersFragment.refreshFromManager();
                     updateFilterButtonIcon();
                 } else {
@@ -292,7 +286,7 @@ public class MainActivity extends AppCompatActivity {
     private void setupDetailsListener() {
         if (detailsFragment == null)
             return;
-        detailsFragment.setFavoritosManager(favoritosManager);
+        detailsFragment.setFavoritos(favoritos);
         detailsFragment.setDetailsListener(new DetailsPanelFragment.DetailsListener() {
             @Override
             public void onCloseDetails() {
@@ -301,8 +295,8 @@ public class MainActivity extends AppCompatActivity {
 
             @Override
             public void onFavoriteToggled(GasolineraAPI g) {
-                favoritosManager.toggleFavorito(g.getId());
-                viewModel.applyFilters(filtrosManager, favoritosManager);
+                favoritos.toggleFavorito(g.getId());
+                viewModel.reaplicarFiltros(favoritos);
                 mapHelper.refreshMarkers();
             }
         });
@@ -316,26 +310,11 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void showFiltersPanel() {
-        if (filtersContainer == null)
-            return;
-        filtersContainer.setVisibility(View.VISIBLE);
-        int width = filtersContainer.getWidth();
-        if (width <= 0)
-            width = (int) (FALLBACK_PANEL_WIDTH_DP * getResources().getDisplayMetrics().density);
-
-        filtersContainer.setTranslationX(-width);
-        filtersContainer.animate().translationX(0).setDuration(PANEL_ANIMATION_DURATION_MS).start();
+        PanelAnimator.show(filtersContainer);
     }
 
     private void hideFiltersPanel() {
-        if (filtersContainer == null)
-            return;
-        int width = filtersContainer.getWidth();
-        if (width <= 0)
-            width = (int) (FALLBACK_PANEL_WIDTH_DP * getResources().getDisplayMetrics().density);
-
-        filtersContainer.animate().translationX(-width)
-                .setDuration(PANEL_ANIMATION_DURATION_MS).withEndAction(() -> filtersContainer.setVisibility(View.GONE)).start();
+        PanelAnimator.hide(filtersContainer);
     }
 
     private void showDetailPanel() {
@@ -347,7 +326,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void updateFilterButtonIcon() {
-        int icon = filtrosManager.tieneFiltrosActivos() ? R.drawable.ic_filter_active_pro : R.drawable.ic_filter_pro;
+        int icon = filtros.tieneFiltrosActivos() ? R.drawable.ic_filter_active_pro : R.drawable.ic_filter_pro;
         toolbarFiltersButton.setImageResource(icon);
     }
 

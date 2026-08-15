@@ -1,1 +1,4 @@
-./gradlew test
+#!/bin/sh
+
+# Verificación de calidad antes de cada commit
+./gradlew test lintDebug

@@ -42,15 +42,7 @@ public class LoadState {
         return statusKey;
     }
 
-    public boolean isLoading() {
-        return status == Status.LOADING;
-    }
-
     public boolean isLoaded() {
         return status == Status.LOADED;
-    }
-
-    public boolean isError() {
-        return status == Status.ERROR;
     }
 }

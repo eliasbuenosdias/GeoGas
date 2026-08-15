@@ -1,177 +1,102 @@
 package com.eliasbuenosdias.geogas;
 
-import com.eliasbuenosdias.geogas.utils.FavoritosManager;
+import android.content.Context;
+
+import com.eliasbuenosdias.geogas.utils.Favoritos;
 import com.eliasbuenosdias.geogas.utils.IconosManager;
+
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.mockito.Mock;
 import org.mockito.junit.MockitoJUnitRunner;
 
-import static org.junit.Assert.*;
-
-import android.content.Context;
+import static org.junit.Assert.assertEquals;
 
 /**
  * PRUEBAS UNITARIAS PARA: IconosManager
  *
- * Esta clase prueba la lógica de selección de iconos adaptativos.
- * IMPORTANTE: No podemos probar los IDs de recursos específicos (R.drawable.*)
- * porque no están disponibles en tests unitarios JVM.
+ * Verifica la selección exacta del recurso de icono según densidad, zoom y si
+ * la gasolinera es favorita. Cada prueba contiene una única aserción (ch09).
  */
 @RunWith(MockitoJUnitRunner.class)
 public class IconosManagerTest {
 
     @Mock
-    private Context mockContext; // Mock del contexto Android
+    private Context mockContext;
 
     @Mock
-    private FavoritosManager mockFavoritosManager; // Mock del gestor de favoritos
+    private Favoritos mockFavoritos;
 
-    private IconosManager iconosManager; // Objeto bajo prueba
+    private IconosManager iconosManager;
 
     @Before
     public void setUp() {
-        // Crea la instancia real con los mocks como dependencias
-        iconosManager = new IconosManager(mockContext, mockFavoritosManager);
+        iconosManager = new IconosManager(mockContext, mockFavoritos);
     }
 
-    /**
-     * TEST: Verificar que el método obtenerIconoGasolinera NO retorna 0.
-     * Nota: 0 sería un ID de recurso inválido.
-     * En pruebas JVM, los recursos de Android (R.drawable.*) no están disponibles,
-     * pero el método debería retornar un valor distinto de 0.
-     */
     @Test
-    public void testObtenerIconoGasolinera_NoRetornaCero() {
-        int iconoResId = iconosManager.obtenerIconoGasolinera(true, 10, 15.0);
-
-        assertNotEquals("No debería retornar un ID de recurso inválido", 0, iconoResId);
+    public void testNormalNoFavorita() {
+        assertEquals(R.drawable.ic_gas_station, iconosManager.obtenerIconoGasolinera(false, 10, 15.0));
     }
 
-    /**
-     * TEST: Verificar que el método no lanza excepción con valores límite.
-     */
     @Test
-    public void testObtenerIconoGasolinera_ValoresLimite() {
-        iconosManager.obtenerIconoGasolinera(true, 1, 20.0);
-        iconosManager.obtenerIconoGasolinera(false, 1000, 5.0);
-        iconosManager.obtenerIconoGasolinera(false, 0, 10.0);
+    public void testNormalFavorita() {
+        assertEquals(R.drawable.ic_star, iconosManager.obtenerIconoGasolinera(true, 10, 15.0));
     }
 
-    /**
-     * TEST: Obtener información de tamaño de icono para modo NORMAL.
-     * Este método no depende de recursos Android, solo de lógica.
-     */
     @Test
-    public void testObtenerInfoTamañoIcono_Normal() {
-        // ARRANGE
-        int totalGasolineras = 20; // Baja densidad
-        double zoom = 15.0; // Zoom alto
-
-        // ACT
-        String info = iconosManager.obtenerInfoTamañoIcono(totalGasolineras, zoom);
-
-        // ASSERT
-        assertNotNull("No debería retornar null", info);
-        // No podemos verificar el contenido exacto porque usa recursos,
-        // pero al menos verificamos que retorna algo
-        assertFalse("Debería retornar algún texto", info.isEmpty());
+    public void testSmallNoFavorita() {
+        assertEquals(R.drawable.ic_gas_station_small, iconosManager.obtenerIconoGasolinera(false, 20, 15.0));
     }
 
-    /**
-     * TEST: Obtener información de tamaño de icono para modo PEQUEÑO.
-     */
     @Test
-    public void testObtenerInfoTamañoIcono_Small() {
-        // ARRANGE
-        int totalGasolineras = 60; // Densidad media
-        double zoom = 12.0; // Zoom medio
-
-        // ACT
-        String info = iconosManager.obtenerInfoTamañoIcono(totalGasolineras, zoom);
-
-        // ASSERT
-        assertNotNull("No debería retornar null", info);
-        assertFalse("Debería retornar algún texto", info.isEmpty());
+    public void testSmallFavorita() {
+        assertEquals(R.drawable.ic_star_small, iconosManager.obtenerIconoGasolinera(true, 20, 15.0));
     }
 
-    /**
-     * TEST: Obtener información de tamaño de icono para modo MINÚSCULO.
-     */
     @Test
-    public void testObtenerInfoTamañoIcono_Tiny() {
-        // ARRANGE
-        int totalGasolineras = 150; // Alta densidad
-        double zoom = 10.0; // Zoom bajo
-
-        // ACT
-        String info = iconosManager.obtenerInfoTamañoIcono(totalGasolineras, zoom);
-
-        // ASSERT
-        assertNotNull("No debería retornar null", info);
-        assertFalse("Debería retornar algún texto", info.isEmpty());
+    public void testTinyNoFavorita() {
+        assertEquals(R.drawable.ic_gas_station_tiny, iconosManager.obtenerIconoGasolinera(false, 50, 15.0));
     }
 
-    /**
-     * TEST: Obtener información de los umbrales configurados.
-     * Este método no depende de recursos.
-     */
     @Test
-    public void testObtenerInfoUmbrales() {
-        // ACT
-        String info = iconosManager.obtenerInfoUmbrales();
-
-        // ASSERT
-        assertNotNull("No debería retornar null", info);
-        assertFalse("Debería retornar algún texto", info.isEmpty());
-        // Podemos verificar que contiene información sobre umbrales
-        assertTrue("Debería contener información sobre umbrales",
-                info.toLowerCase().contains("umbral") || info.contains(">"));
+    public void testTinyFavorita() {
+        assertEquals(R.drawable.ic_star_tiny, iconosManager.obtenerIconoGasolinera(true, 50, 15.0));
     }
 
-    /**
-     * TEST: Verificar comportamiento con zoom exacto en el límite (14.0).
-     * Este test verifica la lógica del umbral basado en zoom.
-     */
     @Test
-    public void testComportamientoConZoomLimite() {
-        // Para zoom = 14.0, la lógica en IconosManager es:
-        // int umbralAltaDensidad = (zoom > 14.0) ? 15 : 25;
-        // int umbralMuyAltaDensidad = (zoom > 14.0) ? 40 : 80;
-
-        // Con zoom = 14.0, debería usar los umbrales para zoom bajo (25 y 80)
-
-        // Densidad 26 (justo por encima de 25) debería dar iconos pequeños
-        String info1 = iconosManager.obtenerInfoTamañoIcono(26, 14.0);
-        assertNotNull(info1);
-
-        // Densidad 81 (justo por encima de 80) debería dar iconos minúsculos
-        String info2 = iconosManager.obtenerInfoTamañoIcono(81, 14.0);
-        assertNotNull(info2);
-
-        // Densidad 24 (por debajo de 25) debería dar iconos normales
-        String info3 = iconosManager.obtenerInfoTamañoIcono(24, 14.0);
-        assertNotNull(info3);
+    public void testZoomAltoLímiteAltaDensidadIgualNoCambia() {
+        assertEquals(R.drawable.ic_gas_station, iconosManager.obtenerIconoGasolinera(false, 15, 15.0));
     }
 
-    /**
-     * TEST: Verificar comportamiento con zoom justo por encima del límite (14.1).
-     */
     @Test
-    public void testComportamientoConZoomJustoArribaLimite() {
-        // Para zoom = 14.1 (> 14.0), debería usar umbrales para zoom alto (15 y 40)
+    public void testZoomAltoJustoPorEncimaDeAltaDensidad() {
+        assertEquals(R.drawable.ic_gas_station_small, iconosManager.obtenerIconoGasolinera(false, 16, 15.0));
+    }
 
-        // Densidad 16 (justo por encima de 15) debería dar iconos pequeños
-        String info1 = iconosManager.obtenerInfoTamañoIcono(16, 14.1);
-        assertNotNull(info1);
+    @Test
+    public void testZoomAltoLímiteMuyAltaDensidadIgualNoCambia() {
+        assertEquals(R.drawable.ic_gas_station_small, iconosManager.obtenerIconoGasolinera(false, 40, 15.0));
+    }
 
-        // Densidad 41 (justo por encima de 40) debería dar iconos minúsculos
-        String info2 = iconosManager.obtenerInfoTamañoIcono(41, 14.1);
-        assertNotNull(info2);
+    @Test
+    public void testZoomAltoJustoPorEncimaDeMuyAltaDensidad() {
+        assertEquals(R.drawable.ic_gas_station_tiny, iconosManager.obtenerIconoGasolinera(false, 41, 15.0));
+    }
 
-        // Densidad 14 (por debajo de 15) debería dar iconos normales
-        String info3 = iconosManager.obtenerInfoTamañoIcono(14, 14.1);
-        assertNotNull(info3);
+    @Test
+    public void testZoomBajoLímiteAltaDensidadIgualNoCambia() {
+        assertEquals(R.drawable.ic_gas_station, iconosManager.obtenerIconoGasolinera(false, 25, 14.0));
+    }
+
+    @Test
+    public void testZoomBajoJustoPorEncimaDeAltaDensidad() {
+        assertEquals(R.drawable.ic_gas_station_small, iconosManager.obtenerIconoGasolinera(false, 26, 14.0));
+    }
+
+    @Test
+    public void testZoomBajoJustoPorEncimaDeMuyAltaDensidad() {
+        assertEquals(R.drawable.ic_gas_station_tiny, iconosManager.obtenerIconoGasolinera(false, 81, 14.0));
     }
 }

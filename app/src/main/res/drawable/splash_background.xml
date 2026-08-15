@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Fondo con profundidad: gradiente diagonal brand_700 -> brand_900 (ch06/ch08 §3) -->
+    <gradient
+        android:angle="315"
+        android:startColor="@color/brand_700"
+        android:endColor="@color/brand_900" />
+</shape>

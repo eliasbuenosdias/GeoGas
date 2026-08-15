@@ -4,8 +4,6 @@ import android.content.Context;
 
 import com.eliasbuenosdias.geogas.R;
 
-import java.util.Locale;
-
 /**
  * Gestor de iconos adaptativos para marcadores de gasolineras en el mapa.
  * <p>
@@ -22,17 +20,17 @@ public class IconosManager {
     private static final int UMBRAL_MUY_ALTA_DENSIDAD_ZOOM_BAJO = 80;
 
     private final Context context;
-    private final FavoritosManager favoritosManager;
+    private final Favoritos favoritos;
 
     /**
      * Construye un nuevo gestor de iconos.
      *
      * @param context          el contexto de la aplicación para acceder a recursos
-     * @param favoritosManager el gestor de favoritos para distinguir iconos de favoritas
+     * @param favoritos el gestor de favoritos para distinguir iconos de favoritas
      */
-    public IconosManager(Context context, FavoritosManager favoritosManager) {
+    public IconosManager(Context context, Favoritos favoritos) {
         this.context = context;
-        this.favoritosManager = favoritosManager;
+        this.favoritos = favoritos;
     }
 
     /**
@@ -54,36 +52,5 @@ public class IconosManager {
         } else {
             return esFavorita ? R.drawable.ic_star : R.drawable.ic_gas_station;
         }
-    }
-
-    /**
-     * Obtiene información descriptiva sobre el tamaño de icono seleccionado.
-     *
-     * @param totalGasolinerasEnViewport número total de gasolineras visibles
-     * @param zoom                       nivel de zoom actual del mapa
-     * @return cadena descriptiva del tamaño del icono ("tiny 16dp", "small 24dp", o "normal 48dp")
-     */
-    public String obtenerInfoTamañoIcono(int totalGasolinerasEnViewport, double zoom) {
-        int umbralAltaDensidad = (zoom > ZOOM_ALTO) ? UMBRAL_ALTA_DENSIDAD_ZOOM_ALTO : UMBRAL_ALTA_DENSIDAD_ZOOM_BAJO;
-        int umbralMuyAltaDensidad = (zoom > ZOOM_ALTO) ? UMBRAL_MUY_ALTA_DENSIDAD_ZOOM_ALTO : UMBRAL_MUY_ALTA_DENSIDAD_ZOOM_BAJO;
-
-        if (totalGasolinerasEnViewport > umbralMuyAltaDensidad) {
-            return "tiny (16dp)";
-        } else if (totalGasolinerasEnViewport > umbralAltaDensidad) {
-            return "small (24dp)";
-        } else {
-            return "normal (48dp)";
-        }
-    }
-
-    /**
-     * Obtiene información sobre los umbrales de densidad configurados.
-     *
-     * @return cadena con información de los umbrales configurados
-     */
-    public String obtenerInfoUmbrales() {
-        return String.format(Locale.ROOT, "Umbrales zoom alto: >%d (small), >%d (tiny); zoom bajo: >%d (small), >%d (tiny)",
-                UMBRAL_ALTA_DENSIDAD_ZOOM_ALTO, UMBRAL_MUY_ALTA_DENSIDAD_ZOOM_ALTO,
-                UMBRAL_ALTA_DENSIDAD_ZOOM_BAJO, UMBRAL_MUY_ALTA_DENSIDAD_ZOOM_BAJO);
     }
 }

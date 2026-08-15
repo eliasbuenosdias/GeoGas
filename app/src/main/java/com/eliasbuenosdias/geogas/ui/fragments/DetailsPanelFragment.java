@@ -18,13 +18,14 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 import androidx.fragment.app.Fragment;
 
 import com.eliasbuenosdias.geogas.R;
 import com.eliasbuenosdias.geogas.models.GasolineraAPI;
-import com.eliasbuenosdias.geogas.utils.FavoritosManager;
+import com.eliasbuenosdias.geogas.ui.helpers.InsetsHelper;
+import com.eliasbuenosdias.geogas.utils.Favoritos;
+import com.eliasbuenosdias.geogas.utils.NumericoUtil;
+import com.eliasbuenosdias.geogas.utils.StringUtil;
 
 /**
  * Fragmento que gestiona el panel de detalles de una gasolinera.
@@ -35,15 +36,16 @@ public class DetailsPanelFragment extends Fragment {
     private static final double PRECIO_BAJO = 1.55;
     private static final double PRECIO_ALTO = 1.75;
     private static final int FAVORITE_ANIMATION_DURATION_MS = 250;
+    private static final int CELL_PADDING_DP = 8;
 
     private TextView tvStationName, tvStationAddress, tvLocation, tvHorario;
     private View horarioContainer;
     private ImageButton btnFavorite, btnClose;
     private TableLayout tableGasolina, tableDiesel, tableAlternativos, tableAdicional;
-    private TextView tvMainPrice, tvPriceBadge;
+    private TextView tvMainPrice, tvPriceBadge, tvFeaturedPriceFuel;
     private int favoriteColor = -1;
 
-    private FavoritosManager favoritosManager;
+    private Favoritos favoritos;
     private DetailsListener listener;
     private GasolineraAPI gasolinera;
 
@@ -71,6 +73,54 @@ public class DetailsPanelFragment extends Fragment {
         }
     }
 
+    /**
+     * Combustible que se muestra como precio destacado, con su nombre y su precio.
+     * Unifica la cadena de prioridad para que el héroe siempre indique qué
+     * combustible está destacando.
+     */
+    private enum CombustibleDestacado {
+        GASOLINA_95(R.string.fuel_gasoline_95_e5),
+        DIESEL_A(R.string.fuel_diesel_standard),
+        GASOLINA_98(R.string.fuel_gasoline_98_e5),
+        DIESEL_PREMIUM(R.string.fuel_diesel_premium),
+        GLP(R.string.filters_glp);
+
+        final int nombreRes;
+
+        CombustibleDestacado(int nombreRes) {
+            this.nombreRes = nombreRes;
+        }
+
+        static CombustibleDestacado desde(GasolineraAPI gasolinera) {
+            if (StringUtil.tieneContenido(gasolinera.getPrecioGasolina95()))
+                return GASOLINA_95;
+            if (StringUtil.tieneContenido(gasolinera.getPrecioGasoleoA()))
+                return DIESEL_A;
+            if (StringUtil.tieneContenido(gasolinera.getPrecioGasolina98()))
+                return GASOLINA_98;
+            if (StringUtil.tieneContenido(gasolinera.getPrecioGasoleoPremium()))
+                return DIESEL_PREMIUM;
+            if (StringUtil.tieneContenido(gasolinera.getPrecioGLP()))
+                return GLP;
+            return null;
+        }
+
+        String precio(GasolineraAPI gasolinera) {
+            switch (this) {
+                case GASOLINA_95:
+                    return gasolinera.getPrecioGasolina95();
+                case DIESEL_A:
+                    return gasolinera.getPrecioGasoleoA();
+                case GASOLINA_98:
+                    return gasolinera.getPrecioGasolina98();
+                case DIESEL_PREMIUM:
+                    return gasolinera.getPrecioGasoleoPremium();
+                default:
+                    return gasolinera.getPrecioGLP();
+            }
+        }
+    }
+
     public interface DetailsListener {
         void onCloseDetails();
 
@@ -81,8 +131,8 @@ public class DetailsPanelFragment extends Fragment {
         this.listener = listener;
     }
 
-    public void setFavoritosManager(FavoritosManager favoritosManager) {
-        this.favoritosManager = favoritosManager;
+    public void setFavoritos(Favoritos favoritos) {
+        this.favoritos = favoritos;
     }
 
     @Nullable
@@ -108,6 +158,7 @@ public class DetailsPanelFragment extends Fragment {
         btnClose = view.findViewById(R.id.btn_close_panel);
         tvMainPrice = view.findViewById(R.id.tv_main_price);
         tvPriceBadge = view.findViewById(R.id.tv_price_badge);
+        tvFeaturedPriceFuel = view.findViewById(R.id.tv_featured_price_fuel);
 
         tableGasolina = view.findViewById(R.id.table_gasolina);
         tableDiesel = view.findViewById(R.id.table_diesel);
@@ -115,13 +166,7 @@ public class DetailsPanelFragment extends Fragment {
         tableAdicional = view.findViewById(R.id.table_adicional);
 
         View header = view.findViewById(R.id.header);
-        if (header != null) {
-            ViewCompat.setOnApplyWindowInsetsListener(header, (v, insets) -> {
-                int top = insets.getInsets(WindowInsetsCompat.Type.systemBars()).top;
-                v.setPadding(v.getPaddingLeft(), top, v.getPaddingRight(), v.getPaddingBottom());
-                return insets;
-            });
-        }
+        InsetsHelper.applyTopSystemBarPadding(header);
 
         if (btnClose != null) {
             btnClose.setOnClickListener(v -> {
@@ -149,7 +194,7 @@ public class DetailsPanelFragment extends Fragment {
         tvStationAddress.setText(gasolinera.getDireccion());
         tvLocation.setText(getString(R.string.details_location_format, gasolinera.getMunicipio(), gasolinera.getProvincia()));
 
-        if (gasolinera.getHorario() != null && !gasolinera.getHorario().isEmpty()) {
+        if (StringUtil.tieneContenido(gasolinera.getHorario())) {
             tvHorario.setText(gasolinera.getHorario());
             horarioContainer.setVisibility(View.VISIBLE);
         } else {
@@ -162,10 +207,10 @@ public class DetailsPanelFragment extends Fragment {
     }
 
     private void updateFavoriteIcon() {
-        if (gasolinera == null || favoritosManager == null || btnFavorite == null)
+        if (gasolinera == null || favoritos == null || btnFavorite == null)
             return;
 
-        boolean isFav = favoritosManager.esFavorita(gasolinera.getId());
+        boolean isFav = favoritos.esFavorita(gasolinera.getId());
         int targetColor = ContextCompat.getColor(getContext(),
                 isFav ? R.color.price_medium : R.color.textColorSecondary);
         btnFavorite.setImageResource(isFav ? R.drawable.ic_star_filled : R.drawable.ic_star_outline);
@@ -188,15 +233,17 @@ public class DetailsPanelFragment extends Fragment {
         if (gasolinera == null || tvMainPrice == null || tvPriceBadge == null)
             return;
 
-        String precioStr = obtenerPrecioDestacado(gasolinera);
-        if (precioStr == null) {
-            tvMainPrice.setText("-- €/L");
+        CombustibleDestacado combustible = CombustibleDestacado.desde(gasolinera);
+        if (combustible == null) {
+            tvMainPrice.setText(getString(R.string.price_placeholder));
             tvMainPrice.setTextColor(ContextCompat.getColor(getContext(), R.color.textColorSecondary));
             tvPriceBadge.setVisibility(View.GONE);
+            tvFeaturedPriceFuel.setVisibility(View.GONE);
             return;
         }
 
-        double precio = parsePrecio(precioStr);
+        String precioStr = combustible.precio(gasolinera);
+        double precio = NumericoUtil.parsear(precioStr);
         PriceClass priceClass = PriceClass.from(precio);
 
         tvMainPrice.setText(getString(R.string.details_price_per_liter, precioStr));
@@ -205,28 +252,8 @@ public class DetailsPanelFragment extends Fragment {
         tvPriceBadge.setTextColor(ContextCompat.getColor(getContext(), priceClass.textColor));
         tvPriceBadge.setBackgroundTintList(ColorStateList.valueOf(ContextCompat.getColor(getContext(), priceClass.bgColor)));
         tvPriceBadge.setVisibility(View.VISIBLE);
-    }
-
-    private String obtenerPrecioDestacado(GasolineraAPI gasolinera) {
-        if (isValido(gasolinera.getPrecioGasolina95()))
-            return gasolinera.getPrecioGasolina95();
-        if (isValido(gasolinera.getPrecioGasoleoA()))
-            return gasolinera.getPrecioGasoleoA();
-        if (isValido(gasolinera.getPrecioGasolina98()))
-            return gasolinera.getPrecioGasolina98();
-        if (isValido(gasolinera.getPrecioGasoleoPremium()))
-            return gasolinera.getPrecioGasoleoPremium();
-        if (isValido(gasolinera.getPrecioGLP()))
-            return gasolinera.getPrecioGLP();
-        return null;
-    }
-
-    private boolean isValido(String precio) {
-        return precio != null && !precio.isEmpty();
-    }
-
-    private double parsePrecio(String precio) {
-        return Double.parseDouble(precio.replace(",", "."));
+        tvFeaturedPriceFuel.setText(getString(combustible.nombreRes));
+        tvFeaturedPriceFuel.setVisibility(View.VISIBLE);
     }
 
     private void fillTables() {
@@ -262,22 +289,24 @@ public class DetailsPanelFragment extends Fragment {
     }
 
     private void addFilaPrecioSiExiste(TableLayout table, String nombre, String precio) {
-        if (precio != null && !precio.isEmpty()) {
-            addFilaPrecio(table, nombre, precio + " €");
+        if (StringUtil.tieneContenido(precio)) {
+            addFilaPrecio(table, nombre,
+                    getString(R.string.details_price_per_liter, precio),
+                    NumericoUtil.parsear(precio));
         }
     }
 
     private void addFilaInfoSiExiste(TableLayout table, String nombre, String valor) {
-        if (valor != null && !valor.isEmpty()) {
+        if (StringUtil.tieneContenido(valor)) {
             addFilaInfo(table, nombre, valor);
         }
     }
 
-    private void addFilaPrecio(TableLayout table, String nombre, String precio) {
+    private void addFilaPrecio(TableLayout table, String nombre, String precio, double valor) {
         TableRow row = new TableRow(getContext());
-        TextView tvNombre = createTextView(nombre, false);
-        TextView tvPrecio = createTextView(precio, true);
-        tvPrecio.setTextColor(ContextCompat.getColor(getContext(), R.color.price_cheap));
+        TextView tvNombre = createTextView(nombre, R.color.textColorSecondary, false);
+        TextView tvPrecio = createTextView(precio, R.color.textColorPrimary, true);
+        tvPrecio.setTextColor(ContextCompat.getColor(getContext(), PriceClass.from(valor).textColor));
         tvPrecio.setGravity(Gravity.END);
 
         row.addView(tvNombre);
@@ -287,8 +316,8 @@ public class DetailsPanelFragment extends Fragment {
 
     private void addFilaInfo(TableLayout table, String nombre, String valor) {
         TableRow row = new TableRow(getContext());
-        TextView tvNombre = createTextView(nombre, false);
-        TextView tvValor = createTextView(valor, false);
+        TextView tvNombre = createTextView(nombre, R.color.textColorSecondary, false);
+        TextView tvValor = createTextView(valor, R.color.textColorPrimary, false);
         tvValor.setGravity(Gravity.END);
 
         row.addView(tvNombre);
@@ -296,11 +325,12 @@ public class DetailsPanelFragment extends Fragment {
         table.addView(row);
     }
 
-    private TextView createTextView(String text, boolean bold) {
+    private TextView createTextView(String text, int colorRes, boolean bold) {
         TextView tv = new TextView(getContext());
         tv.setText(text);
-        tv.setTextColor(ContextCompat.getColor(getContext(), R.color.textColorPrimary));
-        tv.setPadding(8, 8, 8, 8);
+        tv.setTextColor(ContextCompat.getColor(getContext(), colorRes));
+        int paddingPx = Math.round(CELL_PADDING_DP * getResources().getDisplayMetrics().density);
+        tv.setPadding(paddingPx, paddingPx, paddingPx, paddingPx);
         if (bold)
             tv.setTypeface(null, Typeface.BOLD);
         return tv;

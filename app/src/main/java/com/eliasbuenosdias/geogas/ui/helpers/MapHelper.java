@@ -3,9 +3,10 @@ package com.eliasbuenosdias.geogas.ui.helpers;
 import android.content.Context;
 import com.eliasbuenosdias.geogas.R;
 import com.eliasbuenosdias.geogas.models.GasolineraAPI;
-import com.eliasbuenosdias.geogas.utils.FavoritosManager;
+import com.eliasbuenosdias.geogas.utils.Favoritos;
 import com.eliasbuenosdias.geogas.utils.IconFlyweightFactory;
 import com.eliasbuenosdias.geogas.utils.IconosManager;
+import com.eliasbuenosdias.geogas.utils.NumericoUtil;
 
 import org.osmdroid.tileprovider.tilesource.TileSourceFactory;
 import org.osmdroid.util.GeoPoint;
@@ -30,7 +31,7 @@ public class MapHelper {
     private final MapView map;
     private final Context context;
     private final IconosManager iconosManager;
-    private final FavoritosManager favoritosManager;
+    private final Favoritos favoritos;
     private OnMarkerClickListener markerListener;
     private int lastGasStationCount = 0;
     private double lastZoomLevel = DEFAULT_ZOOM;
@@ -39,11 +40,11 @@ public class MapHelper {
         void onMarkerClick(GasolineraAPI gasolinera);
     }
 
-    public MapHelper(MapView map, IconosManager iconosManager, FavoritosManager favoritosManager) {
+    public MapHelper(MapView map, IconosManager iconosManager, Favoritos favoritos) {
         this.map = map;
         this.context = map.getContext();
         this.iconosManager = iconosManager;
-        this.favoritosManager = favoritosManager;
+        this.favoritos = favoritos;
         setupMap();
     }
 
@@ -98,11 +99,11 @@ public class MapHelper {
         return markers;
     }
 
-    private Marker createMarker(GasolineraAPI g, int density, double zoom) {
+    private Marker createMarker(GasolineraAPI g, int totalGasolinerasEnViewport, double zoom) {
         Marker m = new Marker(map);
         m.setRelatedObject(g);
-        m.setPosition(new GeoPoint(Double.parseDouble(g.getLatitud().replace(",", ".")),
-                Double.parseDouble(g.getLongitud().replace(",", "."))));
+        m.setPosition(new GeoPoint(NumericoUtil.parsear(g.getLatitud()),
+                NumericoUtil.parsear(g.getLongitud())));
         m.setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_BOTTOM);
         m.setOnMarkerClickListener((marker, mapView) -> {
             if (markerListener != null) {
@@ -110,13 +111,13 @@ public class MapHelper {
             }
             return true;
         });
-        updateMarker(m, g, density, zoom);
+        updateMarker(m, g, totalGasolinerasEnViewport, zoom);
         return m;
     }
 
-    private void updateMarker(Marker m, GasolineraAPI g, int density, double zoom) {
-        boolean fav = favoritosManager.esFavorita(g.getId());
-        int icon = iconosManager.obtenerIconoGasolinera(fav, density, zoom);
+    private void updateMarker(Marker m, GasolineraAPI g, int totalGasolinerasEnViewport, double zoom) {
+        boolean fav = favoritos.esFavorita(g.getId());
+        int icon = iconosManager.obtenerIconoGasolinera(fav, totalGasolinerasEnViewport, zoom);
         m.setIcon(IconFlyweightFactory.get(context, icon));
         m.setTitle((fav ? "★ " : "") + g.getRotulo());
     }

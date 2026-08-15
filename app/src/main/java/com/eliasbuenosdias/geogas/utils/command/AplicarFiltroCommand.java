@@ -1,11 +1,11 @@
 package com.eliasbuenosdias.geogas.utils.command;
 
 import com.eliasbuenosdias.geogas.utils.FiltrosEstado;
-import com.eliasbuenosdias.geogas.utils.FiltrosManager;
+import com.eliasbuenosdias.geogas.utils.Filtros;
 
 /**
  * Comando reversible que aplica un nuevo estado de filtros sobre un
- * {@link FiltrosManager}.
+ * {@link Filtros}.
  * <p>
  * Antes de ejecutarse captura un snapshot del estado previo para poder
  * deshacer el cambio con {@link #undo()}.
@@ -13,7 +13,7 @@ import com.eliasbuenosdias.geogas.utils.FiltrosManager;
  */
 public class AplicarFiltroCommand implements Command {
 
-    private final FiltrosManager filtros;
+    private final Filtros filtros;
     private final FiltrosEstado estadoAnterior;
     private final FiltrosEstado estadoNuevo;
     private final Runnable alCambiar;
@@ -23,7 +23,7 @@ public class AplicarFiltroCommand implements Command {
      * @param estadoNuevo  el estado a aplicar al ejecutar el comando
      * @param alCambiar    callback invocado tras aplicar o deshacer el cambio
      */
-    public AplicarFiltroCommand(FiltrosManager filtros, FiltrosEstado estadoNuevo, Runnable alCambiar) {
+    public AplicarFiltroCommand(Filtros filtros, FiltrosEstado estadoNuevo, Runnable alCambiar) {
         this.filtros = filtros;
         this.estadoAnterior = filtros.snapshot();
         this.estadoNuevo = estadoNuevo;

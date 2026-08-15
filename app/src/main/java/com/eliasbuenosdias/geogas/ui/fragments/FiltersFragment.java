@@ -19,14 +19,14 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.eliasbuenosdias.geogas.R;
+import com.eliasbuenosdias.geogas.ui.helpers.InsetsHelper;
 import com.eliasbuenosdias.geogas.utils.FiltrosEstado;
-import com.eliasbuenosdias.geogas.utils.FiltrosManager;
+import com.eliasbuenosdias.geogas.utils.Filtros;
+import com.eliasbuenosdias.geogas.utils.NumericoUtil;
 import com.eliasbuenosdias.geogas.viewmodels.GasStationViewModel;
 import com.google.android.material.chip.Chip;
 
@@ -40,7 +40,7 @@ import java.util.List;
  */
 public class FiltersFragment extends Fragment {
 
-    private FiltrosManager filtrosManager;
+    private Filtros filtros;
     private FiltersListener listener;
     private GasStationViewModel viewModel;
 
@@ -48,8 +48,9 @@ public class FiltersFragment extends Fragment {
     private Chip filterGasolina95, filterGasolina98, filterDiesel, filterDieselPremium, filterGLP;
     private CheckBox filter24h, filterFavoritas;
     private EditText filterPrecioMaxGasolina95, filterPrecioMaxDiesel;
-    private Button btnApplyFilters, btnClearFilters, btnUndoFilters;
+    private Button btnApplyFilters, btnClearFilters, btnUndoFilters, btnEmptyClearFilters;
     private TextView filterResultsCount;
+    private View filterEmptyState;
 
     public interface FiltersListener {
         void onFiltersApplied(FiltrosEstado estado);
@@ -65,10 +66,6 @@ public class FiltersFragment extends Fragment {
         this.listener = listener;
     }
 
-    public void setFiltrosManager(FiltrosManager filtrosManager) {
-        this.filtrosManager = filtrosManager;
-    }
-
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
@@ -81,6 +78,7 @@ public class FiltersFragment extends Fragment {
         super.onViewCreated(view, savedInstanceState);
         viewModel = new ViewModelProvider(requireActivity())
                 .get(GasStationViewModel.class);
+        filtros = viewModel.getFiltros();
         initializeViews(view);
         setupListeners();
         observeViewModel();
@@ -119,15 +117,10 @@ public class FiltersFragment extends Fragment {
         btnClearFilters = view.findViewById(R.id.btn_clear_filters);
         btnUndoFilters = view.findViewById(R.id.btn_undo_filters);
         filterResultsCount = view.findViewById(R.id.filter_results_count);
+        filterEmptyState = view.findViewById(R.id.filter_empty_state);
+        btnEmptyClearFilters = view.findViewById(R.id.btn_empty_clear_filters);
 
-        View filtersHeader = view.findViewById(R.id.filters_header);
-        if (filtersHeader != null) {
-            ViewCompat.setOnApplyWindowInsetsListener(filtersHeader, (v, insets) -> {
-                int top = insets.getInsets(WindowInsetsCompat.Type.systemBars()).top;
-                v.setPadding(v.getPaddingLeft(), top, v.getPaddingRight(), v.getPaddingBottom());
-                return insets;
-            });
-        }
+        InsetsHelper.applyTopSystemBarPadding(view.findViewById(R.id.filters_header));
 
         ImageButton btnCloseFilters = view.findViewById(R.id.btn_close_filters);
         if (btnCloseFilters != null) {
@@ -180,6 +173,14 @@ public class FiltersFragment extends Fragment {
                     listener.onUndoFilters();
             });
         }
+
+        if (btnEmptyClearFilters != null) {
+            btnEmptyClearFilters.setOnClickListener(v -> {
+                clearUI();
+                if (listener != null)
+                    listener.onFiltersCleared();
+            });
+        }
     }
 
     private FiltrosEstado buildEstadoDesdeUI() {
@@ -194,38 +195,28 @@ public class FiltersFragment extends Fragment {
                 .soloGLP(filterGLP.isChecked())
                 .solo24Horas(filter24h.isChecked())
                 .soloFavoritas(filterFavoritas.isChecked())
-                .precioMaxGasolina95(parsePrecio(filterPrecioMaxGasolina95.getText().toString()))
-                .precioMaxDiesel(parsePrecio(filterPrecioMaxDiesel.getText().toString()))
+                .precioMaxGasolina95(NumericoUtil.parsearPrecio(filterPrecioMaxGasolina95.getText().toString()))
+                .precioMaxDiesel(NumericoUtil.parsearPrecio(filterPrecioMaxDiesel.getText().toString()))
                 .build();
     }
 
     public void refreshFromManager() {
-        if (filtrosManager == null)
+        if (filtros == null)
             return;
-        filterProvincia.setText(filtrosManager.getProvincia() == null ? "" : filtrosManager.getProvincia());
-        filterMunicipio.setText(filtrosManager.getMunicipio() == null ? "" : filtrosManager.getMunicipio());
-        filterGasolinera.setText(filtrosManager.getGasolinera() == null ? "" : filtrosManager.getGasolinera());
-        filterGasolina95.setChecked(filtrosManager.isSoloGasolina95());
-        filterGasolina98.setChecked(filtrosManager.isSoloGasolina98());
-        filterDiesel.setChecked(filtrosManager.isSoloDiesel());
-        filterDieselPremium.setChecked(filtrosManager.isSoloDieselPremium());
-        filterGLP.setChecked(filtrosManager.isSoloGLP());
-        filter24h.setChecked(filtrosManager.isSolo24Horas());
-        filterFavoritas.setChecked(filtrosManager.isSoloFavoritas());
+        filterProvincia.setText(filtros.getProvincia() == null ? "" : filtros.getProvincia());
+        filterMunicipio.setText(filtros.getMunicipio() == null ? "" : filtros.getMunicipio());
+        filterGasolinera.setText(filtros.getGasolinera() == null ? "" : filtros.getGasolinera());
+        filterGasolina95.setChecked(filtros.isSoloGasolina95());
+        filterGasolina98.setChecked(filtros.isSoloGasolina98());
+        filterDiesel.setChecked(filtros.isSoloDiesel());
+        filterDieselPremium.setChecked(filtros.isSoloDieselPremium());
+        filterGLP.setChecked(filtros.isSoloGLP());
+        filter24h.setChecked(filtros.isSolo24Horas());
+        filterFavoritas.setChecked(filtros.isSoloFavoritas());
         filterPrecioMaxGasolina95.setText(
-                filtrosManager.getPrecioMaxGasolina95() == null ? "" : String.valueOf(filtrosManager.getPrecioMaxGasolina95()));
+                filtros.getPrecioMaxGasolina95() == null ? "" : String.valueOf(filtros.getPrecioMaxGasolina95()));
         filterPrecioMaxDiesel.setText(
-                filtrosManager.getPrecioMaxDiesel() == null ? "" : String.valueOf(filtrosManager.getPrecioMaxDiesel()));
-    }
-
-    private Double parsePrecio(String text) {
-        if (text == null || text.trim().isEmpty())
-            return null;
-        try {
-            return Double.parseDouble(text.trim());
-        } catch (NumberFormatException e) {
-            return null;
-        }
+                filtros.getPrecioMaxDiesel() == null ? "" : String.valueOf(filtros.getPrecioMaxDiesel()));
     }
 
     private void clearUI() {
@@ -244,9 +235,18 @@ public class FiltersFragment extends Fragment {
     }
 
     public void setResultsCount(int count) {
-        if (filterResultsCount != null) {
-            filterResultsCount.setText(getResources().getQuantityString(R.plurals.results_count, count, count));
-            filterResultsCount.startAnimation(AnimationUtils.loadAnimation(getContext(), R.anim.count_pop));
+        if (filterResultsCount == null)
+            return;
+
+        boolean hayResultados = count > 0;
+        filterResultsCount.setVisibility(hayResultados ? View.VISIBLE : View.GONE);
+        filterEmptyState.setVisibility(hayResultados ? View.GONE : View.VISIBLE);
+
+        if (hayResultados) {
+            filterResultsCount.setText(
+                    getResources().getQuantityString(R.plurals.results_count, count, count));
+            filterResultsCount.startAnimation(
+                    AnimationUtils.loadAnimation(getContext(), R.anim.count_pop));
         }
     }
 }

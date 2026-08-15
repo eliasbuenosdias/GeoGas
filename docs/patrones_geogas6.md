@@ -57,7 +57,7 @@ public int obtenerIconoGasolinera(boolean esFavorita, int totalGasolineras, doub
 
 ```java
 // MainActivity no habla directamente con osmdroid:
-mapHelper = new MapHelper(mapView, iconosManager, favoritosManager);
+mapHelper = new MapHelper(mapView, iconosManager, favoritos);
 mapHelper.setOnMarkerClickListener(g -> { ... });
 mapHelper.updateMarkers(list);
 mapHelper.refreshMarkers();
@@ -131,12 +131,12 @@ detailsFragment.setDetailsListener(new DetailsPanelFragment.DetailsListener() {
 
 ---
 
-### 7. Template Method — `cumpleFiltros` en `FiltrosManager`
-**Archivo**: [`FiltrosManager.java`](file:///Users/elias/Documents/GeoGas%206/app/src/main/java/com/eliasbuenosdias/geogas/utils/FiltrosManager.java)
+### 7. Template Method — `cumpleFiltros` en `Filtros`
+**Archivo**: [`Filtros.java`](file:///Users/elias/Documents/GeoGas%206/app/src/main/java/com/eliasbuenosdias/geogas/utils/Filtros.java)
 
 ```java
 // El "esqueleto" del algoritmo:
-private boolean cumpleFiltros(GasolineraAPI g, FavoritosManager fm) {
+private boolean cumpleFiltros(GasolineraAPI g, Favoritos fm) {
     return cumpleFiltroUbicacion(g)      // paso 1
         && cumpleFiltroGasolinera(g)     // paso 2
         && cumpleFiltroCombustibles(g)   // paso 3
@@ -153,17 +153,18 @@ private boolean cumpleFiltros(GasolineraAPI g, FavoritosManager fm) {
 
 > Los patrones de abajo se añadieron tras aplicar el plan derivado de [`recomendaciones_patrones_geogas6.md`](recomendaciones_patrones_geogas6.md).
 
-### 8. Builder — `FiltrosManager.Builder`
-**Archivo**: [`FiltrosManager.java`](../app/src/main/java/com/eliasbuenosdias/geogas/utils/FiltrosManager.java) (clase interna `Builder`)
+### 8. Builder — `FiltrosEstado.Builder` (antes `Filtros.Builder`)
+**Archivo**: [`FiltrosEstado.java`](../app/src/main/java/com/eliasbuenosdias/geogas/utils/FiltrosEstado.java)
 
 ```java
-new FiltrosManager.Builder(filtros)
+new FiltrosEstado.Builder()
     .provincia(...).municipio(...).soloGasolina95(...)
     .precioMaxGasolina95(...)
-    .build(); // valida precios negativos y devuelve la instancia configurada
+    .build(); // valida precios negativos y devuelve el snapshot inmutable
 ```
 
 **Diagnóstico**: Evita la cascada de 12 setters. `build()` valida el estado final (lanza `IllegalArgumentException` si un precio máximo es negativo).
+**Nota**: `Filtros` (antes `FiltrosManager`) tuvo su propia clase interna `Filtros.Builder`, eliminada en la pasada de Código Limpio (agosto 2026) por ser código muerto: nadie la instanciaba, ya que el estado fluye siempre a través de `FiltrosEstado`. La validación de precios negativos vive ahora en `FiltrosEstado.Builder.build()`.
 
 ### 9. Command — `AplicarFiltroCommand` con historial de undo
 **Archivos**: [`Command.java`](../app/src/main/java/com/eliasbuenosdias/geogas/utils/command/Command.java), [`AplicarFiltroCommand.java`](../app/src/main/java/com/eliasbuenosdias/geogas/utils/command/AplicarFiltroCommand.java), [`GasStationViewModel.java`](../app/src/main/java/com/eliasbuenosdias/geogas/viewmodels/GasStationViewModel.java)
@@ -225,8 +226,8 @@ Aunque MVVM no es un patrón GoF, es el patrón arquitectónico dominante del pr
 | 4 | **Observer** (reactivo) | Comportamiento | `GasStationViewModel` + `LiveData` |
 | 5 | **Strategy** | Comportamiento | `PuntuadorGasolineras` |
 | 6 | **Observer** (callback) | Comportamiento | `FiltersListener`, `DetailsListener` |
-| 7 | **Template Method** | Comportamiento | `FiltrosManager.cumpleFiltros` |
-| 8 | **Builder** | Creacional | `FiltrosManager.Builder` |
+| 7 | **Template Method** | Comportamiento | `Filtros.cumpleFiltros` |
+| 8 | **Builder** | Creacional | `FiltrosEstado.Builder` |
 | 9 | **Command** | Comportamiento | `AplicarFiltroCommand` + `GasStationViewModel` |
 | 10 | **State** | Comportamiento | `LoadState` |
 | 11 | **Flyweight** | Estructural | `IconFlyweightFactory` |

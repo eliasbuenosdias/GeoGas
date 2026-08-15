@@ -12,18 +12,17 @@
         android:minHeight="56dp"
         android:background="@drawable/header_gradient"
         android:orientation="horizontal"
-        android:paddingHorizontal="20dp"
+        android:paddingHorizontal="16dp"
         android:paddingVertical="12dp"
         android:gravity="center_vertical">
 
         <TextView
+            style="@style/TextAppearance.GeoGas.Title"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:text="@string/language_picker_title"
-            android:textColor="@android:color/white"
-            android:textSize="20sp"
-            android:textStyle="bold" />
+            android:textColor="@android:color/white" />
 
         <ImageView
             android:layout_width="24dp"
@@ -41,12 +40,13 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:paddingHorizontal="20dp"
+        android:paddingHorizontal="16dp"
         android:paddingTop="16dp"
         android:paddingBottom="8dp">
 
         <RadioButton
             android:id="@+id/radio_es"
+            style="@style/TextAppearance.GeoGas.Subtitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:paddingVertical="12dp"
@@ -54,7 +54,6 @@
             android:paddingEnd="8dp"
             android:text="@string/language_es"
             android:textColor="@color/textColorPrimary"
-            android:textSize="16sp"
             android:buttonTint="@color/colorPrimary" />
 
         <View
@@ -65,6 +64,7 @@
 
         <RadioButton
             android:id="@+id/radio_en"
+            style="@style/TextAppearance.GeoGas.Subtitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:paddingVertical="12dp"
@@ -72,7 +72,6 @@
             android:paddingEnd="8dp"
             android:text="@string/language_en"
             android:textColor="@color/textColorPrimary"
-            android:textSize="16sp"
             android:buttonTint="@color/colorPrimary" />
 
     </RadioGroup>

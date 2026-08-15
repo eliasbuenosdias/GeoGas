@@ -5,8 +5,8 @@ import android.graphics.drawable.Drawable;
 
 import androidx.core.content.ContextCompat;
 
-import java.util.HashMap;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * Caché compartido de Drawables (patrón Flyweight).
@@ -18,7 +18,7 @@ import java.util.Map;
  */
 public final class IconFlyweightFactory {
 
-    private static final Map<Integer, Drawable> CACHE = new HashMap<>();
+    private static final Map<Integer, Drawable> CACHE = new ConcurrentHashMap<>();
 
     private IconFlyweightFactory() {
     }

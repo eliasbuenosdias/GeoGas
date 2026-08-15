@@ -14,38 +14,34 @@
         android:layout_height="match_parent"
         android:background="@android:color/transparent">
 
-
-        <!-- CABECERA SIMPLE SIN BOTÓN DE FILTROS -->
+        <!-- CABECERA -->
         <LinearLayout
             android:id="@+id/filters_header"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:minHeight="60dp"
+            android:minHeight="56dp"
             android:background="@drawable/header_gradient"
             android:orientation="horizontal"
             android:paddingHorizontal="16dp"
             android:paddingVertical="8dp"
             android:gravity="center_vertical">
 
-            <!-- Título -->
             <TextView
+                style="@style/TextAppearance.GeoGas.Title"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:text="@string/filters_title"
                 android:textColor="@android:color/white"
-                android:textSize="20sp"
-                android:textStyle="bold"
                 android:gravity="start" />
 
-            <!-- Solo botón cerrar -->
             <ImageButton
                 android:id="@+id/btn_close_filters"
                 android:layout_width="48dp"
                 android:layout_height="48dp"
                 android:background="?selectableItemBackgroundBorderless"
-                android:padding="8dp"
-                android:src="@android:drawable/ic_menu_close_clear_cancel"
+                android:padding="12dp"
+                android:src="@drawable/ic_close"
                 app:tint="@android:color/white"
                 android:contentDescription="@string/content_desc_close"
                 android:scaleType="centerInside" />
@@ -58,7 +54,7 @@
             android:layout_height="match_parent"
             android:layout_below="@id/filters_header"
             android:paddingHorizontal="24dp"
-            android:paddingTop="16dp"
+            android:paddingTop="8dp"
             android:paddingBottom="16dp"
             android:scrollbarStyle="outsideOverlay">
 
@@ -69,27 +65,17 @@
 
                 <!-- SECCIÓN: UBICACIÓN -->
                 <TextView
+                    style="@style/TextAppearance.GeoGas.SectionHeader"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/filters_location"
-                    android:textColor="@color/textColorAccent"
-                    android:textSize="16sp"
-                    android:textStyle="bold"
-                    android:layout_marginBottom="8dp" />
-
-                <!-- Provincia Label -->
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="@string/filters_province"
-                    android:textColor="@color/textColorSecondary"
-                    android:textSize="12sp"
-                    android:layout_marginBottom="4dp" />
+                    android:layout_marginTop="24dp"
+                    android:layout_marginBottom="8dp"
+                    android:text="@string/filters_location" />
 
                 <com.google.android.material.textfield.TextInputLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="12dp"
+                    android:layout_marginBottom="16dp"
                     app:boxBackgroundMode="none"
                     android:background="@drawable/field_pill_background"
                     android:addStatesFromChildren="true"
@@ -101,10 +87,10 @@
                         android:id="@+id/filter_provincia"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:hint="@string/hint_select"
+                        android:hint="@string/filters_province"
                         android:inputType="text"
                         android:completionThreshold="1"
-                        android:paddingHorizontal="20dp"
+                        android:paddingHorizontal="16dp"
                         android:paddingVertical="12dp"
                         android:background="@android:color/transparent"
                         android:textColor="@color/field_text_color_selector"
@@ -113,15 +99,6 @@
                         android:popupBackground="@color/surfaceColor" />
 
                 </com.google.android.material.textfield.TextInputLayout>
-
-                <!-- Municipio Label -->
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="@string/filters_municipality"
-                    android:textColor="@color/textColorSecondary"
-                    android:textSize="12sp"
-                    android:layout_marginBottom="4dp" />
 
                 <com.google.android.material.textfield.TextInputLayout
                     android:layout_width="match_parent"
@@ -138,10 +115,10 @@
                         android:id="@+id/filter_municipio"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:hint="@string/hint_select"
+                        android:hint="@string/filters_municipality"
                         android:inputType="text"
                         android:completionThreshold="1"
-                        android:paddingHorizontal="20dp"
+                        android:paddingHorizontal="16dp"
                         android:paddingVertical="12dp"
                         android:background="@android:color/transparent"
                         android:textColor="@color/field_text_color_selector"
@@ -153,23 +130,12 @@
 
                 <!-- SECCIÓN: GASOLINERA -->
                 <TextView
+                    style="@style/TextAppearance.GeoGas.SectionHeader"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-
-                    android:text="@string/filters_gas_station"
-                    android:textColor="@color/textColorAccent"
-                    android:textSize="16sp"
-                    android:textStyle="bold"
-                    android:layout_marginBottom="8dp" />
-
-                <!-- Gasolinera Label -->
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="@string/filters_gas_station_name"
-                    android:textColor="@color/textColorSecondary"
-                    android:textSize="12sp"
-                    android:layout_marginBottom="4dp" />
+                    android:layout_marginTop="24dp"
+                    android:layout_marginBottom="8dp"
+                    android:text="@string/filters_gas_station" />
 
                 <com.google.android.material.textfield.TextInputLayout
                     android:layout_width="match_parent"
@@ -189,7 +155,7 @@
                         android:hint="@string/hint_search_brand"
                         android:inputType="text"
                         android:completionThreshold="1"
-                        android:paddingHorizontal="20dp"
+                        android:paddingHorizontal="16dp"
                         android:paddingVertical="12dp"
                         android:background="@android:color/transparent"
                         android:textColor="@color/field_text_color_selector"
@@ -205,12 +171,12 @@
 
                 <!-- SECCIÓN: COMBUSTIBLES -->
                 <TextView
-                    style="@style/TextAppearance.GeoGas.Section"
+                    style="@style/TextAppearance.GeoGas.SectionHeader"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/filters_fuels"
-                    android:textColor="@color/textColorAccent"
-                    android:layout_marginBottom="8dp" />
+                    android:layout_marginTop="24dp"
+                    android:layout_marginBottom="8dp"
+                    android:text="@string/filters_fuels" />
 
                 <com.google.android.material.chip.ChipGroup
                     android:layout_width="match_parent"
@@ -268,13 +234,12 @@
 
                 <!-- SECCIÓN: SERVICIOS -->
                 <TextView
+                    style="@style/TextAppearance.GeoGas.SectionHeader"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/filters_services"
-                    android:textColor="@color/textColorAccent"
-                    android:textSize="16sp"
-                    android:textStyle="bold"
-                    android:layout_marginBottom="8dp" />
+                    android:layout_marginTop="24dp"
+                    android:layout_marginBottom="8dp"
+                    android:text="@string/filters_services" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -302,22 +267,12 @@
 
                 <!-- SECCIÓN: PRECIOS -->
                 <TextView
+                    style="@style/TextAppearance.GeoGas.SectionHeader"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/filters_max_prices"
-                    android:textColor="@color/textColorAccent"
-                    android:textSize="16sp"
-                    android:textStyle="bold"
-                    android:layout_marginBottom="8dp" />
-
-                <!-- Gasolina 95 Label -->
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="@string/filters_max_price_gasoline_95"
-                    android:textColor="@color/textColorSecondary"
-                    android:textSize="12sp"
-                    android:layout_marginBottom="4dp" />
+                    android:layout_marginTop="24dp"
+                    android:layout_marginBottom="8dp"
+                    android:text="@string/filters_max_prices" />
 
                 <com.google.android.material.textfield.TextInputLayout
                     android:layout_width="match_parent"
@@ -334,10 +289,10 @@
                         android:id="@+id/filter_precio_max_gasolina95"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:hint="@string/hint_example_95"
+                        android:hint="@string/hint_max_95"
                         android:inputType="numberDecimal"
                         android:importantForAutofill="no"
-                        android:paddingHorizontal="20dp"
+                        android:paddingHorizontal="16dp"
                         android:paddingVertical="12dp"
                         android:background="@android:color/transparent"
                         android:textColor="@color/field_text_color_selector"
@@ -345,15 +300,6 @@
                         android:selectAllOnFocus="true" />
 
                 </com.google.android.material.textfield.TextInputLayout>
-
-                <!-- Diésel Label -->
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="@string/filters_max_price_diesel"
-                    android:textColor="@color/textColorSecondary"
-                    android:textSize="12sp"
-                    android:layout_marginBottom="4dp" />
 
                 <com.google.android.material.textfield.TextInputLayout
                     android:layout_width="match_parent"
@@ -370,10 +316,10 @@
                         android:id="@+id/filter_precio_max_diesel"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:hint="@string/hint_example_diesel"
+                        android:hint="@string/hint_max_diesel"
                         android:inputType="numberDecimal"
                         android:importantForAutofill="no"
-                        android:paddingHorizontal="20dp"
+                        android:paddingHorizontal="16dp"
                         android:paddingVertical="12dp"
                         android:background="@android:color/transparent"
                         android:textColor="@color/field_text_color_selector"
@@ -403,7 +349,6 @@
                         android:textAllCaps="false"
                         android:textStyle="bold"
                         app:elevation="4dp" />
-
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btn_clear_filters"
@@ -435,13 +380,62 @@
                 <!-- CONTADOR DE RESULTADOS -->
                 <TextView
                     android:id="@+id/filter_results_count"
+                    style="@style/TextAppearance.GeoGas.Caption"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
                     android:gravity="center"
-                    android:text="@string/filters_0_gas_stations_found"
-                    android:textColor="@color/textColorSecondary"
-                    android:textSize="12sp" />
+                    android:text="@string/filters_0_gas_stations_found" />
+
+                <!-- ESTADO VACÍO: 0 RESULTADOS (ch08 §4) -->
+                <LinearLayout
+                    android:id="@+id/filter_empty_state"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="32dp"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <ImageView
+                        android:layout_width="56dp"
+                        android:layout_height="56dp"
+                        android:src="@drawable/ic_gas_station"
+                        app:tint="@color/neutral_300"
+                        android:importantForAccessibility="no" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        style="@style/TextAppearance.GeoGas.Subtitle"
+                        android:text="@string/filters_empty_title"
+                        android:textColor="@color/textColorPrimary"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        style="@style/TextAppearance.GeoGas.Body"
+                        android:text="@string/filters_empty_subtitle"
+                        android:textColor="@color/textColorSecondary"
+                        android:gravity="center" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_empty_clear_filters"
+                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:text="@string/filters_clear"
+                        app:cornerRadius="28dp"
+                        app:strokeColor="@color/colorPrimary"
+                        android:textColor="@color/colorPrimary"
+                        android:textAllCaps="false"
+                        android:textStyle="bold" />
+
+                </LinearLayout>
 
             </LinearLayout>
 

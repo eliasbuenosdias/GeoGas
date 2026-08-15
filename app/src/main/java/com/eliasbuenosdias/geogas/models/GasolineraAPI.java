@@ -207,402 +207,469 @@ public class GasolineraAPI {
      * @return el identificador de la estación
      */
     public String getId() { return id; }
+
     /**
      * Establece el identificador único de la estación.
      *
      * @param id el identificador a establecer
      */
     public void setId(String id) { this.id = id; }
+
     /**
      * Obtiene el rótulo o marca comercial de la gasolinera.
      *
      * @return el rótulo de la estación
      */
     public String getRotulo() { return rotulo; }
+
     /**
      * Establece el rótulo o marca comercial de la gasolinera.
      *
      * @param rotulo el rótulo a establecer
      */
     public void setRotulo(String rotulo) { this.rotulo = rotulo; }
+
     /**
      * Obtiene el código postal de la estación.
      *
      * @return el código postal
      */
     public String getCodigoPostal() { return codigoPostal; }
+
     /**
      * Establece el código postal de la estación.
      *
      * @param codigoPostal el código postal a establecer
      */
     public void setCodigoPostal(String codigoPostal) { this.codigoPostal = codigoPostal; }
+
     /**
      * Obtiene la dirección completa de la estación.
      *
      * @return la dirección de la estación
      */
     public String getDireccion() { return direccion; }
+
     /**
      * Establece la dirección completa de la estación.
      *
      * @param direccion la dirección a establecer
      */
     public void setDireccion(String direccion) { this.direccion = direccion; }
+
     /**
      * Obtiene la localidad donde se encuentra la estación.
      *
      * @return la localidad de la estación
      */
     public String getLocalidad() { return localidad; }
+
     /**
      * Establece la localidad donde se encuentra la estación.
      *
      * @param localidad la localidad a establecer
      */
     public void setLocalidad(String localidad) { this.localidad = localidad; }
+
     /**
      * Obtiene el municipio al que pertenece la estación.
      *
      * @return el municipio de la estación
      */
     public String getMunicipio() { return municipio; }
+
     /**
      * Establece el municipio al que pertenece la estación.
      *
      * @param municipio el municipio a establecer
      */
     public void setMunicipio(String municipio) { this.municipio = municipio; }
+
     /**
      * Obtiene la provincia donde está ubicada la estación.
      *
      * @return la provincia de la estación
      */
     public String getProvincia() { return provincia; }
+
     /**
      * Establece la provincia donde está ubicada la estación.
      *
      * @param provincia la provincia a establecer
      */
     public void setProvincia(String provincia) { this.provincia = provincia; }
+
     /**
      * Obtiene la latitud de la ubicación geográfica.
      *
      * @return la latitud de la estación
      */
     public String getLatitud() { return latitud; }
+
     /**
      * Establece la latitud de la ubicación geográfica.
      *
      * @param latitud la latitud a establecer
      */
     public void setLatitud(String latitud) { this.latitud = latitud; }
+
     /**
      * Obtiene la longitud de la ubicación geográfica en formato WGS84.
      *
      * @return la longitud de la estación
      */
     public String getLongitud() { return longitud; }
+
     /**
      * Establece la longitud de la ubicación geográfica en formato WGS84.
      *
      * @param longitud la longitud a establecer
      */
     public void setLongitud(String longitud) { this.longitud = longitud; }
+
     /**
      * Obtiene el horario de apertura y cierre.
      *
      * @return el horario de la estación
      */
     public String getHorario() { return horario; }
+
     /**
      * Establece el horario de apertura y cierre.
      *
      * @param horario el horario a establecer
      */
     public void setHorario(String horario) { this.horario = horario; }
+
     /**
      * Obtiene el tipo de venta de la estación.
      *
      * @return el tipo de venta (P = Público, R = Restringido)
      */
     public String getTipoVenta() { return tipoVenta; }
+
     /**
      * Establece el tipo de venta de la estación.
      *
      * @param tipoVenta el tipo de venta a establecer
      */
     public void setTipoVenta(String tipoVenta) { this.tipoVenta = tipoVenta; }
+
     /**
      * Obtiene el indicador de remisión de datos.
      *
      * @return el indicador de remisión
      */
     public String getRemision() { return remision; }
+
     /**
      * Establece el indicador de remisión de datos.
      *
      * @param remision el indicador a establecer
      */
     public void setRemision(String remision) { this.remision = remision; }
+
     /**
      * Obtiene el tipo de margen comercial.
      *
      * @return el tipo de margen (I = Integrada, C = Competición)
      */
     public String getMargen() { return margen; }
+
     /**
      * Establece el tipo de margen comercial.
      *
      * @param margen el tipo de margen a establecer
      */
     public void setMargen(String margen) { this.margen = margen; }
+
     /**
      * Obtiene el precio de la gasolina 95 E5.
      *
      * @return el precio en euros por litro
      */
     public String getPrecioGasolina95() { return precioGasolina95; }
+
     /**
      * Establece el precio de la gasolina 95 E5.
      *
      * @param precioGasolina95 el precio a establecer
      */
     public void setPrecioGasolina95(String precioGasolina95) { this.precioGasolina95 = precioGasolina95; }
+
     /**
      * Obtiene el precio de la gasolina 95 E10.
      *
      * @return el precio en euros por litro
      */
     public String getPrecioGasolina95E10() { return precioGasolina95E10; }
+
     /**
      * Establece el precio de la gasolina 95 E10.
      *
      * @param precioGasolina95E10 el precio a establecer
      */
     public void setPrecioGasolina95E10(String precioGasolina95E10) { this.precioGasolina95E10 = precioGasolina95E10; }
+
     /**
      * Obtiene el precio de la gasolina 98 E5.
      *
      * @return el precio en euros por litro
      */
     public String getPrecioGasolina98() { return precioGasolina98; }
+
     /**
      * Establece el precio de la gasolina 98 E5.
      *
      * @param precioGasolina98 el precio a establecer
      */
     public void setPrecioGasolina98(String precioGasolina98) { this.precioGasolina98 = precioGasolina98; }
+
     /**
      * Obtiene el precio de la gasolina 98 E10.
      *
      * @return el precio en euros por litro
      */
     public String getPrecioGasolina98E10() { return precioGasolina98E10; }
+
     /**
      * Establece el precio de la gasolina 98 E10.
      *
      * @param precioGasolina98E10 el precio a establecer
      */
     public void setPrecioGasolina98E10(String precioGasolina98E10) { this.precioGasolina98E10 = precioGasolina98E10; }
+
     /**
      * Obtiene el precio del gasóleo A (diésel estándar).
      *
      * @return el precio en euros por litro
      */
     public String getPrecioGasoleoA() { return precioGasoleoA; }
+
     /**
      * Establece el precio del gasóleo A (diésel estándar).
      *
      * @param precioGasoleoA el precio a establecer
      */
     public void setPrecioGasoleoA(String precioGasoleoA) { this.precioGasoleoA = precioGasoleoA; }
+
     /**
      * Obtiene el precio del gasóleo B (agrícola).
      *
      * @return el precio en euros por litro
      */
     public String getPrecioGasoleoB() { return precioGasoleoB; }
+
     /**
      * Establece el precio del gasóleo B (agrícola).
      *
      * @param precioGasoleoB el precio a establecer
      */
     public void setPrecioGasoleoB(String precioGasoleoB) { this.precioGasoleoB = precioGasoleoB; }
+
     /**
      * Obtiene el precio del gasóleo C (calefacción).
      *
      * @return el precio en euros por litro
      */
     public String getPrecioGasoleoC() { return precioGasoleoC; }
+
     /**
      * Establece el precio del gasóleo C (calefacción).
      *
      * @param precioGasoleoC el precio a establecer
      */
     public void setPrecioGasoleoC(String precioGasoleoC) { this.precioGasoleoC = precioGasoleoC; }
+
     /**
      * Obtiene el precio del gasóleo premium.
      *
      * @return el precio en euros por litro
      */
     public String getPrecioGasoleoPremium() { return precioGasoleoPremium; }
+
     /**
      * Establece el precio del gasóleo premium.
      *
      * @param precioGasoleoPremium el precio a establecer
      */
     public void setPrecioGasoleoPremium(String precioGasoleoPremium) { this.precioGasoleoPremium = precioGasoleoPremium; }
+
     /**
      * Obtiene el precio de los gases licuados del petróleo (GLP).
      *
      * @return el precio en euros por litro
      */
     public String getPrecioGLP() { return precioGLP; }
+
     /**
      * Establece el precio de los gases licuados del petróleo (GLP).
      *
      * @param precioGLP el precio a establecer
      */
     public void setPrecioGLP(String precioGLP) { this.precioGLP = precioGLP; }
+
     /**
      * Obtiene el precio del gas natural comprimido (GNC).
      *
      * @return el precio en euros por kilogramo
      */
     public String getPrecioGNC() { return precioGNC; }
+
     /**
      * Establece el precio del gas natural comprimido (GNC).
      *
      * @param precioGNC el precio a establecer
      */
     public void setPrecioGNC(String precioGNC) { this.precioGNC = precioGNC; }
+
     /**
      * Obtiene el precio del gas natural licuado (GNL).
      *
      * @return el precio en euros por kilogramo
      */
     public String getPrecioGNL() { return precioGNL; }
+
     /**
      * Establece el precio del gas natural licuado (GNL).
      *
      * @param precioGNL el precio a establecer
      */
     public void setPrecioGNL(String precioGNL) { this.precioGNL = precioGNL; }
+
     /**
      * Obtiene el precio del hidrógeno.
      *
      * @return el precio en euros por kilogramo
      */
     public String getPrecioHidrogeno() { return precioHidrogeno; }
+
     /**
      * Establece el precio del hidrógeno.
      *
      * @param precioHidrogeno el precio a establecer
      */
     public void setPrecioHidrogeno(String precioHidrogeno) { this.precioHidrogeno = precioHidrogeno; }
+
     /**
      * Obtiene el precio del biodiesel.
      *
      * @return el precio en euros por litro
      */
     public String getPrecioBiodiesel() { return precioBiodiesel; }
+
     /**
      * Establece el precio del biodiesel.
      *
      * @param precioBiodiesel el precio a establecer
      */
     public void setPrecioBiodiesel(String precioBiodiesel) { this.precioBiodiesel = precioBiodiesel; }
+
     /**
      * Obtiene el precio del bioetanol.
      *
      * @return el precio en euros por litro
      */
     public String getPrecioBioetanol() { return precioBioetanol; }
+
     /**
      * Establece el precio del bioetanol.
      *
      * @param precioBioetanol el precio a establecer
      */
     public void setPrecioBioetanol(String precioBioetanol) { this.precioBioetanol = precioBioetanol; }
+
     /**
      * Obtiene el porcentaje de bioetanol en el combustible.
      *
      * @return el porcentaje de bioetanol
      */
     public String getPorcentajeBioetanol() { return porcentajeBioetanol; }
+
     /**
      * Establece el porcentaje de bioetanol en el combustible.
      *
      * @param porcentajeBioetanol el porcentaje a establecer
      */
     public void setPorcentajeBioetanol(String porcentajeBioetanol) { this.porcentajeBioetanol = porcentajeBioetanol; }
+
     /**
      * Obtiene el porcentaje de biodiesel en el combustible.
      *
      * @return el porcentaje de biodiesel
      */
     public String getPorcentajeBiodiesel() { return porcentajeBiodiesel; }
+
     /**
      * Establece el porcentaje de biodiesel en el combustible.
      *
      * @param porcentajeBiodiesel el porcentaje a establecer
      */
     public void setPorcentajeBiodiesel(String porcentajeBiodiesel) { this.porcentajeBiodiesel = porcentajeBiodiesel; }
+
     /**
      * Obtiene la información sobre éster metílico.
      *
      * @return la información del éster metílico
      */
     public String getEsterMetilico() { return esterMetilico; }
+
     /**
      * Establece la información sobre éster metílico.
      *
      * @param esterMetilico la información a establecer
      */
     public void setEsterMetilico(String esterMetilico) { this.esterMetilico = esterMetilico; }
+
     /**
      * Obtiene la información sobre bioalcohol.
      *
      * @return la información del bioalcohol
      */
     public String getBioalcohol() { return bioalcohol; }
+
     /**
      * Establece la información sobre bioalcohol.
      *
      * @param bioalcohol la información a establecer
      */
     public void setBioalcohol(String bioalcohol) { this.bioalcohol = bioalcohol; }
+
     /**
      * Obtiene la fecha de actualización de los datos.
      *
      * @return la fecha de actualización
      */
     public String getFecha() { return fecha; }
+
     /**
      * Establece la fecha de actualización de los datos.
      *
      * @param fecha la fecha a establecer
      */
     public void setFecha(String fecha) { this.fecha = fecha; }
+
     /**
      * Obtiene el porcentaje de etanol en el combustible.
      *
      * @return el porcentaje de etanol
      */
     public String getPorcentajeEtanol() { return porcentajeEtanol; }
+
     /**
      * Establece el porcentaje de etanol en el combustible.
      *
      * @param porcentajeEtanol el porcentaje a establecer
      */
     public void setPorcentajeEtanol(String porcentajeEtanol) { this.porcentajeEtanol = porcentajeEtanol; }
+
     /**
      * Obtiene la fecha de actualización del éster metílico.
      *
      * @return la fecha de actualización
      */
     public String getFechaEsterMetilico() { return fechaEsterMetilico; }
+
     /**
      * Establece la fecha de actualización del éster metílico.
      *

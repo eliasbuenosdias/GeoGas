@@ -1,4 +1,3 @@
-// MitecoApiService.java
 package com.eliasbuenosdias.geogas.api;
 
 import com.google.gson.JsonElement;
