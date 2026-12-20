@@ -92,7 +92,7 @@ public class ApiClientTest {
 
             Retrofit retrofit = ApiClient.getClient();
 
-            assertTrue(retrofit.baseUrl().toString().contains("minetur.gob.es"));
+            assertTrue(retrofit.baseUrl().toString().contains("serviciosmin.gob.es"));
         }
     }
 }

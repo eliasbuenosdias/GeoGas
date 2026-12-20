@@ -14,7 +14,7 @@ public class ApiClient {
     /**
      * URL base de los servicios REST de precios de carburantes del Ministerio.
      */
-    private static final String BASE_URL = "https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/";
+    private static final String BASE_URL = "https://energia.serviciosmin.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/";
     /**
      * Instancia singleton de Retrofit.
      */
