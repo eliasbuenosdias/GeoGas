@@ -42,7 +42,7 @@
     <string name="splash_emoji">⛽</string>
     <string name="splash_percentage">0%</string>
     <string name="splash_initializing">Inicializando…</string>
-    <string name="splash_version">v1.0.4</string>
+    <string name="splash_version">v1.0.5</string>
     <string name="splash_progress_format">%1$d%%</string>
     <string name="details_location_format">%1$s, %2$s</string>
     <string name="details_price_per_liter">%1$s €/L</string>
