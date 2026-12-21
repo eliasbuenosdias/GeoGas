@@ -4,7 +4,7 @@
 [![IzzyOnDroid Yearly Downloads](https://img.shields.io/badge/dynamic/json?url=https://dlstats.izzyondroid.org/iod-stats-collector/stats/basic/yearly/rolling.json&query=$.['com.eliasbuenosdias.geogas']&label=IzzyOnDroid%20yearly%20downloads)](https://apt.izzysoft.de/fdroid/index/apk/com.eliasbuenosdias.geogas)
 
 
-[<img src="https://gitlab.com/IzzyOnDroid/repo/-/raw/master/assets/IzzyOnDroidButtonGreyBorder_nofont.png" height="80" alt="Get it at IzzyOnDroid">](https://apt.izzysoft.de/packages/com.eliasbuenosdias.geogas)
+[<img src="https://gitlab.com/IzzyOnDroid/repo/-/raw/master/assets/IzzyOnDroidButtonGreyBorder_nofont.png" height="80" alt="Get it at IzzyOnDroid">](https://apt.izzysoft.de/fdroid/index/apk/com.eliasbuenosdias.geogas)
 
 
 [![RB Status](https://shields.rbtlog.dev/simple/com.eliasbuenosdias.geogas?style=for-the-badge)](https://shields.rbtlog.dev/com.eliasbuenosdias.geogas)
